@@ -1574,7 +1574,7 @@ let authLookupTimer = null, syncTimer = null, lastSyncedJson = '';
 
 /* ===== เชื่อมต่อ Google Sheet ผ่าน Apps Script Web API ===== */
 // *** วาง URL ของ Web App (ลงท้ายด้วย /exec) ตรงนี้ ***
-const API_URL = 'PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE';
+const API_URL = 'https://script.google.com/macros/s/AKfycbz38XUmBmisYOpKecNiOu860FenlaW3MkzGlBPyF9NibUzgfoBjV389HZtvowmxzIimog/exec';
 const PIN_KEY = 'NB_ADMIN_PIN';
 
 function hasGS() { return !!API_URL && API_URL.indexOf('PASTE_') !== 0; }
