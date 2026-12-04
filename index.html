@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>ระบบออกแบบและคำนวณราคาบ้านน็อคดาวน์ (CPQ)</title>
+<title>NB Container</title>
 <!-- Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com"></script>
 <!-- Google Fonts: Prompt & Sarabun -->
@@ -77,10 +77,10 @@ body {
   letter-spacing: 0.4px;
   pointer-events: none;
 }
-.promo-blink { animation: promoBlink 1s ease-in-out infinite; pointer-events: none; }
+.promo-blink { background:#dc2626!important;color:#fff!important;animation: promoBlink 1s ease-in-out infinite; pointer-events: none; }
 @keyframes promoBlink {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.25; transform: scale(0.94); }
+  50% { opacity: 1; background:#991b1b; transform: scale(0.96); }
 }
 .fade-in { animation: fadeIn 0.18s ease-out; }
 @keyframes fadeIn {
@@ -148,8 +148,111 @@ input, select, textarea { min-width: 0; }
   }
   .no-print { display: none !important; }
 }
+
+/* NB visual refresh: preserve existing IDs and event handlers */
+@media screen {
+body {background:#f3f6fa;color:#17334d;}
+#app-customer header {border-bottom:2px solid #d9b66b;}
+#app-customer header > div, #mobile-scroll-body {max-width:1200px;}
+#home-rm-type-filter {min-height:44px;border-color:#c4d1df;}
+#mobile-readymade-sets-grid {overflow:visible;align-items:stretch;}
+[data-rmc-card] {border-color:#d7e0e9;box-shadow:0 5px 18px #123c6410;}
+[data-rmc-card] h3 {font-size:1rem;}
+[data-rmc-card] .text-amber-600, #sum-grand-val {color:#bd2435;font-size:1.15rem;}
+[data-rmc-card] button {min-height:44px;}
+[data-rmc-card] [id^="rmc-track-"] {background:white;}
+#app-customer nav {padding-bottom:env(safe-area-inset-bottom);}
+#builder-realtime-bar {bottom:calc(62px + env(safe-area-inset-bottom));background:#123c64;}
+#app-admin > main {max-width:1500px;width:100%;margin:auto;}
+#app-admin input:not([type=checkbox]):not([type=radio]), #app-admin select {min-height:40px;}
+#app-admin button:disabled {opacity:.5;cursor:not-allowed;}
+#rm-modal-grand {animation:none;color:#ff8585;}
+#app-customer .bg-slate-900, #app-admin .bg-slate-900 {background-color:#123c64;}
+#app-customer .bg-amber-500, #app-admin .bg-amber-500 {background-color:#e5bf72;}
+@media(max-width:639px){#mobile-readymade-sets-grid [data-rmc-card] .p-3\.5 {padding:14px;} #mobile-scroll-body {padding-bottom:calc(112px + env(safe-area-inset-bottom));}}
+@media(prefers-reduced-motion:reduce){.promo-blink,.fade-in {animation:none!important;} *{scroll-behavior:auto!important;}}
+}
+
+/* NB V4 header and rendering */
+#app-customer .nb-v4-header{background:linear-gradient(110deg,#102f50,#18486e);color:white;border-bottom:2px solid #d9b66b;box-shadow:0 3px 12px #102f5020;}
+#app-customer #header-company-logo-box{width:64px;height:56px;background:#fff;border:1px solid #d9b66b;padding:3px;color:#123b64;}
+#header-company-logo-box img{object-fit:contain;}
+#app-customer #header-company-name{color:white;font-size:clamp(19px,5.5vw,26px);line-height:1.25;}
+#app-customer .nb-v4-header #header-company-name + div{color:#e5c17c;font-size:clamp(12px,3.4vw,17px);line-height:1.35;}
+#app-customer #mobile-user-badge{background:#ffffff14;color:white;border-color:#ffffff40;padding:10px 12px;}
+#app-customer #session-dot,#app-customer #mobile-user-label{display:none!important;}
+@media(min-width:640px){#app-customer #header-company-logo-box{width:80px;height:66px;}#app-customer #header-company-name{font-size:28px;}}
+#mobile-readymade-sets-grid>[data-rmc-card]{content-visibility:auto;contain-intrinsic-size:auto 650px;}
+.nb-skeleton{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:12px;}
+.nb-skeleton span{display:block;background:#e2e8f0;border-radius:8px;height:14px;margin:12px 0;}
+.nb-skeleton span:first-child{height:auto;aspect-ratio:4/5;margin:0;}
+
+
+#mobile-readymade-sets-grid {display:flex!important;position:relative;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory;gap:16px;align-items:stretch;scrollbar-width:none;overscroll-behavior-x:contain;}
+#mobile-readymade-sets-grid::-webkit-scrollbar{display:none}
+.nb-v5-slot{flex:0 0 100%;min-width:0;scroll-snap-align:start;min-height:120px;}
+@media(min-width:640px){.nb-v5-slot{flex-basis:calc((100% - 16px)/2)}}
+@media(min-width:1024px){.nb-v5-slot{flex-basis:calc((100% - 32px)/3)}}
+#nb-set-nav button:disabled{opacity:.3;cursor:default}
+#rm-carousel-track,#rm-thumbs{touch-action:pan-x pan-y pinch-zoom}
+
+/* V5.2: sticky filters, brochure ratio and contact actions */
+#app-customer{--nb-header-height:78px;--nb-nav-height:62px;--nb-contact-height:54px}
+body{overflow-x:clip}
+#nb-home-filters{position:sticky;top:var(--nb-header-height);z-index:25;background:#f3f6fa;padding:8px 0;display:flex;flex-direction:column;gap:8px;min-width:0}
+#nb-home-filters #home-rm-type-filter{width:0;flex:1 1 0%;min-width:0}
+#nb-home-filters #nb-design-action,#nb-home-filters #nb-compare-action{box-sizing:border-box;flex:0 0 132px;width:132px;min-width:132px;max-width:132px;text-align:center;white-space:nowrap;padding-inline:6px;}
+@media(max-width:360px){#nb-home-filters #nb-design-action,#nb-home-filters #nb-compare-action{flex-basis:120px;width:120px;min-width:120px;max-width:120px;}}
+#nb-home-filters #home-set-tabs{position:relative;scrollbar-width:none}
+#nb-home-filters #home-set-tabs::-webkit-scrollbar{display:none}
+#mobile-readymade-sets-grid .nb-home-cover{display:block;width:100%;height:auto;aspect-ratio:13/16;object-fit:contain;background:white}
+#nb-contact-bar{position:fixed;bottom:var(--nb-nav-height);left:0;right:0;z-index:39;padding:5px 12px;background:#fff;box-shadow:0 -3px 12px #123b6418}
+#nb-contact-bar[hidden]{display:none!important}
+.nb-contact-inner{max-width:600px;margin:auto;display:grid;grid-template-columns:1fr 1fr 34px;gap:8px;align-items:center}
+.nb-contact-inner a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:10px;background:#123b64;color:white;font-weight:700;font-size:14px;text-decoration:none}
+#nb-contact-line{background:#06a94d}.nb-contact-inner button{height:34px;border:1px solid #cbd5e1;border-radius:50%;background:white;color:#334155;font-size:23px;line-height:1}
+#app-customer.nb-contact-open #mobile-scroll-body{padding-bottom:calc(var(--nb-nav-height) + var(--nb-contact-height) + 20px)!important}
+@media print{#nb-contact-bar{display:none!important}}
+/* V6.1 customer navigation */
+#app-customer{--nb-nav-height:0px}
+#nb-top-menu[hidden],#nb-floating-cart[hidden]{display:none!important}
+#nb-top-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:13px 15px;text-align:left;font-size:14px;font-weight:600;border-bottom:1px solid #e2e8f0}
+#nb-top-menu button:hover{background:#f1f5f9}
+#nb-contact-bar{bottom:0;padding-bottom:calc(5px + env(safe-area-inset-bottom))}
+#nb-floating-cart{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;background:#123b64;color:white;z-index:39;box-shadow:0 4px 16px #123b6440;border:2px solid #e5bf72;font-size:21px}
+#nb-floating-cart span{position:absolute;right:-3px;top:-5px;background:#e5bf72;color:#123b64;font-size:12px;min-width:22px;height:22px;border-radius:20px;display:grid;place-items:center;font-weight:800;padding:0 4px}
+#app-customer.nb-contact-open #nb-floating-cart{bottom:calc(var(--nb-contact-height) + 12px)}
+#app-customer #mobile-scroll-body{padding-bottom:calc(20px + env(safe-area-inset-bottom))!important}
+#app-customer.nb-catalog-open #mobile-scroll-body{padding-bottom:calc(85px + env(safe-area-inset-bottom))!important}
+#app-customer.nb-contact-open #mobile-scroll-body{padding-bottom:calc(var(--nb-contact-height) + 20px)!important}
+#app-customer.nb-contact-open.nb-catalog-open #mobile-scroll-body{padding-bottom:calc(var(--nb-contact-height) + 85px)!important}
+#app-customer.nb-build-open #mobile-scroll-body{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
+#builder-realtime-bar{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+
+/* V6.3 compact catalog and viewport-fit cards */
+#cview-home{padding-top:4px!important}
+#nb-home-filters{gap:5px;padding:4px 0;}
+#home-set-tabs{gap:6px;padding-bottom:2px}
+#home-set-tabs button{padding:4px 9px;min-height:30px;line-height:1.2;white-space:nowrap}
+@media(max-width:1366px) and (hover:none), (max-width:1023px){
+ #cview-home{padding-left:12px;padding-right:12px}
+ #nb-home-filters + .nb-catalog-carousel{margin-top:6px!important}
+ #mobile-readymade-sets-grid{padding-bottom:0;align-items:stretch}
+ #mobile-readymade-sets-grid .nb-v5-slot{height:var(--nb-card-fit, 460px);min-height:0;flex-basis:100%}
+ #mobile-readymade-sets-grid [data-rmc-card]{height:100%;display:flex;flex-direction:column;min-height:0}
+ #mobile-readymade-sets-grid .nb-cover-button{flex:1 1 0;min-height:0;overflow:hidden}
+ #mobile-readymade-sets-grid .nb-home-cover{height:100%;width:100%;aspect-ratio:auto;object-fit:contain}
+ #mobile-readymade-sets-grid .nb-card-summary{flex:none;padding:7px 10px!important}
+ #mobile-readymade-sets-grid .nb-card-action{flex:none;padding:4px 10px 7px}
+ #mobile-readymade-sets-grid .nb-card-action button{padding:6px;min-height:36px}
+ .nb-catalog-carousel > button{top:40%;transform:translateY(-50%)}
+}
+#nb-detail-close{position:absolute;top:calc(env(safe-area-inset-top) + 7px);right:max(10px,env(safe-area-inset-right));width:42px;height:42px;border-radius:50%;background:#dc2626;color:white;display:grid;place-items:center;font-size:21px;z-index:3;box-shadow:0 4px 12px #0003;border:1px solid #fff;cursor:pointer}
+#modal-readymade-detail #nb-set-nav{padding-right:calc(60px + env(safe-area-inset-right));min-height:56px}
+#modal-readymade-detail #rm-modal-body{min-height:0}
+#home-company-card[hidden]{display:none!important}
 </style>
-</head>
+<link rel="preconnect" href="https://drive.google.com"><link rel="preconnect" href="https://lh3.googleusercontent.com"><style>img.nb-image-pending{background:linear-gradient(100deg,#eef1f5 20%,#f8fafc 45%,#eef1f5 70%);background-size:200% 100%;animation:nbImageShimmer 1.5s linear infinite}@keyframes nbImageShimmer{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){img.nb-image-pending{animation:none}}</style></head>
 <body class="min-h-screen flex flex-col bg-slate-50">
 <!-- Top Global Bar -->
 <div id="top-global-bar" class="hidden bg-slate-950 text-white px-3 sm:px-6 py-2 border-b border-slate-800 sticky top-0 z-50 no-print">
@@ -175,45 +278,45 @@ input, select, textarea { min-width: 0; }
 
 <!-- CUSTOMER INTERFACE -->
 <div id="app-customer" class="flex-1 flex flex-col w-full">
-  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30">
+  <header class="nb-v4-header sticky top-0 z-30">
     <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="navigateCustomer('home')">
+      <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="navigateCustomer('categories')">
         <div id="header-company-logo-box" class="w-10 h-10 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center text-base shadow-sm overflow-hidden shrink-0 border border-slate-200">
           <i class="fa-solid fa-cubes"></i>
         </div>
         <div class="min-w-0">
           <div id="header-company-name" class="font-bold text-slate-900 text-xs sm:text-sm leading-tight truncate">บริษัท โมดูลักซ์ ลิฟวิ่ง ดีไซน์ จำกัด</div>
-          <div class="text-[10px] text-slate-500 truncate">ออกแบบและคำนวณราคาบ้านน็อคดาวน์อัตโนมัติ</div>
+          <div class="text-[10px] text-slate-500 truncate">ราคาถูก ผลิตไว เคลื่อนย้ายง่าย</div>
         </div>
       </div>
-      <div id="mobile-user-badge" onclick="onUserBadgeClick()" class="cursor-pointer flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-full text-xs font-medium text-slate-700 border border-slate-200 transition shrink-0">
-        <span class="w-2 h-2 rounded-full bg-slate-400" id="session-dot"></span>
-        <span id="mobile-user-label" class="max-w-[130px] sm:max-w-[200px] truncate">ลงชื่อเข้าใช้</span>
+      <div class="relative shrink-0">
+        <button type="button" id="mobile-user-badge" aria-label="เปิดเมนู" aria-expanded="false" onclick="nbToggleMenu()" class="rounded-full border"><i class="fa-solid fa-bars text-lg"></i><span id="session-dot"></span><span id="mobile-user-label"></span></button>
+        <div id="nb-top-menu" hidden class="absolute right-0 top-full mt-3 w-52 bg-white text-slate-800 rounded-xl shadow-xl border border-slate-200 overflow-hidden z-50">
+          <button onclick="navigateCustomer('categories')"><i class="fa-solid fa-house"></i> หน้าหลัก</button>
+          <button onclick="navigateCustomer('cart')"><i class="fa-solid fa-cart-shopping"></i> รถเข็น <span id="nb-menu-count">0</span></button>
+          <button onclick="navigateCustomer('info')"><i class="fa-solid fa-building"></i> ผลงาน/ติดต่อ</button>
+          <button onclick="nbToggleMenu(false);if(appState.currentCustomer)onUserBadgeClick();else navigateCustomer('auth')"><i class="fa-solid fa-user"></i> บัญชีผู้ใช้</button>
+        </div>
       </div>
     </div>
   </header>
 
   <main id="mobile-scroll-body" class="flex-1 w-full max-w-5xl mx-auto pb-28">
+    <section id="cview-categories" class="hidden p-4 sm:p-6 space-y-4">
+      <div id="home-promo-banner" class="hidden"></div><div id="home-promo-slider" class="hidden"></div>
+      <h2 class="font-bold text-lg text-slate-900">เลือกประเภทบ้าน</h2>
+      <div id="nb-category-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3" aria-live="polite"></div>
+    </section>
     <!-- Home View -->
-    <section id="cview-home" class="fade-in p-4 sm:p-6 space-y-6">
-      <div id="home-promo-banner" class="hidden"></div>
-      <div id="home-promo-slider" class="hidden"></div>
+    <section id="cview-home" class="p-4 sm:p-6 space-y-6">
       <div class="space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h1 class="font-bold text-slate-900 text-base sm:text-lg flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs">
-                <i class="fa-solid fa-house-circle-check"></i>
-              </span>
-              <span>เลือกประเภทการใช้งาน</span>
-            </h1>
-            <p class="text-xs text-slate-500 mt-0.5">เลื่อนซ้าย-ขวา • คลิกที่การ์ดเพื่อชมสไลด์ภาพและรายการออปชั่นภายในชุด</p>
-          </div>
+        <div id="nb-home-filters">
+        <div class="flex items-center gap-2"><select id="home-rm-type-filter" onchange="onHomeTypeFilter(this.value)" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs bg-white font-medium"></select><button id="nb-design-action" type="button" onclick="nbOpenDesigns()" class="shrink-0 rounded-xl bg-slate-900 text-white px-3 py-2 text-xs font-bold">ตัวอย่างดีไซน์</button></div>
+        <div class="flex items-center gap-2"><div id="home-set-tabs" class="flex-1 min-w-0 flex gap-2 overflow-x-auto pb-1 scrollbar-none" role="group" aria-label="เลือกชุดบ้าน"></div><button id="nb-compare-action" type="button" onclick="nbOpenCompare()" class="shrink-0 rounded-lg border border-slate-300 bg-white px-2 py-2 text-xs font-bold">ตารางเปรียบเทียบ</button></div>
         </div>
-        <select id="home-rm-type-filter" onchange="onHomeTypeFilter(this.value)" class="w-full sm:w-72 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs bg-white font-medium"></select>
-        <div class="relative">
+        <div class="relative nb-catalog-carousel">
           <button type="button" onclick="homeCardStep(-1)" class="absolute -left-1 top-24 z-10 w-9 h-9 rounded-full bg-white shadow-lg border border-slate-200 text-slate-800"><i class="fa-solid fa-chevron-left"></i></button>
-          <div id="mobile-readymade-sets-grid" class="flex gap-3.5 overflow-x-auto pb-2 snap-x scrollbar-none"></div>
+          <div id="mobile-readymade-sets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-2"></div>
           <button type="button" onclick="homeCardStep(1)" class="absolute -right-1 top-24 z-10 w-9 h-9 rounded-full bg-white shadow-lg border border-slate-200 text-slate-800"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
       </div>
@@ -324,10 +427,14 @@ input, select, textarea { min-width: 0; }
 
     <!-- Build View -->
     <section id="cview-build" class="hidden fade-in pb-16">
-      <div class="bg-white border-b border-slate-200 px-4 py-3 sticky top-[61px] z-20 rounded-b-2xl shadow-sm">
+      <div id="nb-builder-sticky" class="bg-white border-b border-slate-200 px-4 py-3 sticky z-20 rounded-b-2xl shadow-sm" style="top:var(--nb-header-height,78px)">
         <div class="flex items-center justify-between gap-2">
           <input type="text" id="builder-set-name" placeholder="ตั้งชื่อ Set บ้านนี้..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-800 bg-slate-50">
           <button onclick="navigateCustomer('home')" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200">กลับหน้าหลัก</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 mt-3 pt-2 border-t border-slate-200">
+          <div id="nb-builder-option-count" class="font-bold text-slate-800 text-xs sm:text-sm min-w-0">อุปกรณ์ตกแต่ง (0 รายการ)</div>
+          <button type="button" onclick="openBuilderPicker('add')" class="shrink-0 px-2.5 py-2 rounded-xl bg-amber-400 text-slate-900 font-bold text-[11px] sm:text-xs active:scale-95"><i class="fa-solid fa-plus mr-1"></i>เพิ่มอุปกรณ์ตกแต่ง</button>
         </div>
       </div>
       <div id="builder-body" class="p-4 sm:p-6 space-y-5"></div>
@@ -399,26 +506,10 @@ input, select, textarea { min-width: 0; }
     </div>
   </div>
 
-  <!-- Bottom Navigation Bar -->
-  <nav class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 z-40 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
-    <div class="max-w-xl mx-auto px-2 py-1.5 grid grid-cols-3">
-      <button onclick="navigateCustomer('home')" data-mnav="home" class="mnav-btn flex flex-col items-center justify-center py-1 text-amber-600">
-        <i class="fa-solid fa-house text-lg mb-0.5"></i>
-        <span class="text-[11px] font-bold">หน้าหลัก</span>
-      </button>
-      <button onclick="navigateCustomer('cart')" data-mnav="cart" class="mnav-btn relative flex flex-col items-center justify-center py-1 text-slate-400">
-        <div class="relative">
-          <i class="fa-solid fa-cart-shopping text-lg mb-0.5"></i>
-          <span id="mob-cart-badge" class="absolute -top-1.5 -right-2.5 bg-amber-500 text-slate-950 font-bold text-[9px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
-        </div>
-        <span class="text-[11px] font-semibold">รถเข็น</span>
-      </button>
-      <button onclick="navigateCustomer('info')" data-mnav="info" class="mnav-btn flex flex-col items-center justify-center py-1 text-slate-400">
-        <i class="fa-solid fa-building-user text-lg mb-0.5"></i>
-        <span class="text-[11px] font-semibold">ผลงาน/ติดต่อ</span>
-      </button>
-    </div>
-  </nav>
+  <aside id="nb-contact-bar" hidden class="no-print" aria-label="ติดต่อเรา">
+    <div class="nb-contact-inner"><a id="nb-contact-phone" href="tel:0994067966" target="_top"><i class="fa-solid fa-phone"></i> โทรสอบถาม</a><a id="nb-contact-line" href="https://line.me/ti/p/~NB_CON" target="_blank" rel="noopener"><i class="fa-brands fa-line"></i> LINE</a><button type="button" onclick="nbCloseContact()" aria-label="ปิดแถบติดต่อ">×</button></div>
+  </aside>
+  <button id="nb-floating-cart" type="button" hidden onclick="navigateCustomer('cart')" aria-label="รถเข็น" class="no-print"><i class="fa-solid fa-cart-shopping"></i><span id="mob-cart-badge">0</span></button>
 </div>
 
 <!-- ADMIN INTERFACE -->
@@ -443,6 +534,7 @@ input, select, textarea { min-width: 0; }
       <button onclick="navigateAdmin('options')" data-anav="options" class="anav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium hover:bg-slate-800 text-slate-300 whitespace-nowrap"><i class="fa-solid fa-layer-group w-4 text-center"></i><span>แคตตาล็อก Option</span></button>
       <button onclick="navigateAdmin('shipping')" data-anav="shipping" class="anav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium hover:bg-slate-800 text-slate-300 whitespace-nowrap"><i class="fa-solid fa-truck-fast w-4 text-center"></i><span>ตารางค่าขนส่งจังหวัด</span></button>
       <button onclick="navigateAdmin('showcase')" data-anav="showcase" class="anav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium hover:bg-slate-800 text-slate-300 whitespace-nowrap"><i class="fa-solid fa-images w-4 text-center"></i><span>ชุด Set สำเร็จรูป & แบบบ้าน</span></button>
+      <button onclick="navigateAdmin('houseTypes')" data-anav="houseTypes" class="anav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-house"></i> ตั้งค่าประเภทบ้าน</button>
       <button onclick="navigateAdmin('settings')" data-anav="settings" class="anav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium hover:bg-slate-800 text-slate-300 whitespace-nowrap"><i class="fa-solid fa-gear w-4 text-center"></i><span>ผลงาน & ข้อมูลบริษัท/โลโก้</span></button>
     </nav>
   </div>
@@ -559,12 +651,18 @@ input, select, textarea { min-width: 0; }
     </section>
 
     <!-- Settings -->
+    <section id="aview-houseTypes" class="hidden space-y-4"><h1 class="text-2xl font-bold">ตั้งค่าประเภทบ้าน</h1><p class="text-sm">รหัสประเภทต้องตรงกับ SET ชื่อแสดงสามารถแก้ไขได้</p><button type="button" onclick="nbEditHouseType(null)" class="bg-amber-500 rounded-xl px-4 py-2">+ เพิ่มประเภท</button><button type="button" class="border rounded-xl px-4 py-2" onclick="nbHTCall('refreshHouseTypeCounts',[],function(r){nbManagedTypes=r.categories;nbDrawHouseTypes();})">อัปเดตจำนวน SET</button><div id="nb-ht-status" role="status"></div><div id="nb-ht-form"></div><div id="nb-ht-list" class="space-y-3"></div></section>
     <section id="aview-settings" class="hidden fade-in space-y-6">
+<div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 max-w-4xl" id="legacy-image-panel">
+<h2 class="font-bold text-lg">จัดการรูปภาพเดิม • WebP</h2><p class="text-xs text-slate-600">สำหรับเจ้าของระบบใน Test deployment เท่านั้น เก็บต้นฉบับไว้ทุกไฟล์ ปิดการแก้ไขสินค้าในแท็บอื่นระหว่างทำงาน</p>
+<div id="legacy-status" class="text-sm whitespace-pre-wrap" aria-live="polite">กดสแกนเพื่อเริ่ม</div><progress id="legacy-progress" value="0" max="1" class="w-full"></progress>
+<div class="flex flex-wrap gap-2"><button type="button" onclick="legacyScan()" class="bg-slate-900 text-white rounded-xl px-4 py-2">สแกนรูปภาพ</button><button type="button" onclick="legacyStart()" class="bg-amber-500 rounded-xl px-4 py-2">แปลงภาพเดิม</button><button type="button" onclick="legacyStop=true" class="border rounded-xl px-4 py-2">หยุดหลังภาพปัจจุบัน</button><button type="button" onclick="legacyRollback()" class="border rounded-xl px-4 py-2">ย้อนกลับทั้งหมด</button></div></div>
       <div>
         <h1 class="text-2xl font-bold text-slate-900">ประวัติผลงานก่อสร้าง & ตั้งค่าข้อมูลบริษัท / โลโก้</h1>
         <p class="text-sm text-slate-500">เปลี่ยนโลโก้และชื่อบริษัทได้ทันที ระบบจะอัปเดตที่แถบด้านบนสุดของหน้าลูกค้าและหัวกระดาษใบเสนอราคา PDF</p>
       </div>
       <form onsubmit="saveAdminSettings(event)" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5 text-sm max-w-4xl">
+        <div id="nb-admin-types" class="hidden"></div>
         <h2 class="font-bold text-slate-900 text-base border-b border-slate-100 pb-2">โลโก้บริษัท & ข้อมูลติดต่อ</h2>
         <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <div id="admin-logo-preview-box" class="w-16 h-16 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center text-2xl overflow-hidden border border-slate-300 shrink-0 shadow-sm">
@@ -643,6 +741,8 @@ input, select, textarea { min-width: 0; }
           </div>
           <input type="checkbox" id="set-watermark-enabled" class="w-5 h-5 accent-amber-500">
         </div>
+        <section class="bg-white border rounded-xl p-4 space-y-2"><strong>ตั้งค่าตารางเปรียบเทียบ SET</strong><select id="nb-compare-admin-type" onchange="nbCompareAdminRender()" class="w-full border rounded-lg p-2"></select><p class="text-xs text-slate-500">เลือกออปชั่นที่ต้องการแสดง หรือเพิ่มรายการเอง แล้วกดบันทึกข้อมูลบริษัท</p><div id="nb-compare-admin-rows" class="space-y-2 text-sm"></div><button type="button" onclick="nbCompareAdd()" class="border rounded-lg p-2">+ เพิ่มรายการเปรียบเทียบ</button></section>
+        <label class="bg-white border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-3"><span><strong class="block">แสดงป้าย ติดต่อเรา</strong><span class="text-xs text-slate-600">แสดงข้อมูลบริษัท เบอร์โทร LINE และแผนที่ในหน้าแคตตาล็อก (ไม่กระทบปุ่มติดต่อลอย)</span></span><input type="checkbox" id="set-contact-card-enabled" class="w-5 h-5 accent-amber-500 shrink-0"></label>
         <div class="flex justify-end pt-2">
           <button type="submit" class="px-6 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl shadow">
             บันทึกข้อมูลบริษัทและโลโก้
@@ -732,6 +832,8 @@ input, select, textarea { min-width: 0; }
 </div>
 
 <!-- Promo Popup -->
+<div id="nb-compare-popup" class="hidden fixed inset-0 z-[90] bg-black/70 flex items-center justify-center p-3" onclick="if(event.target===this)closeModal(this.id)"><div class="bg-white rounded-2xl w-full max-w-4xl p-3 max-h-[85vh] overflow-auto"><div class="flex justify-between items-center mb-3"><strong>ตารางเปรียบเทียบ SET</strong><button type="button" onclick="closeModal('nb-compare-popup')" class="bg-red-600 text-white rounded-full px-3 py-2">✕</button></div><select id="nb-compare-type" class="border rounded-lg p-2 mb-2" onchange="nbRenderCompare(this.value)"></select><div id="nb-compare-body" class="overflow-x-auto"></div></div></div>
+<div id="nb-design-popup" class="hidden fixed inset-0 z-[90] bg-black/80 flex items-center justify-center p-3" onclick="if(event.target===this)closeModal(this.id)"><div class="bg-white rounded-2xl w-full max-w-3xl overflow-hidden p-3"><div class="flex justify-between items-center mb-2"><strong>ตัวอย่างดีไซน์</strong><button type="button" onclick="closeModal('nb-design-popup')" class="rounded-full bg-red-600 text-white px-3 py-2">✕</button></div><div id="nb-design-stage" class="relative bg-slate-100 rounded-xl overflow-hidden"><img id="nb-design-main" class="w-full object-contain" style="height:min(55vh,520px)" alt="ตัวอย่างดีไซน์"><button type="button" onclick="nbDesignStep(-1)" class="absolute left-2 top-1/2 bg-slate-900/70 text-white rounded-full w-10 h-10">❮</button><button type="button" onclick="nbDesignStep(1)" class="absolute right-2 top-1/2 bg-slate-900/70 text-white rounded-full w-10 h-10">❯</button></div><div id="nb-design-caption" class="text-sm py-2"></div><div id="nb-design-thumbs" class="flex gap-2 overflow-x-auto"></div></div></div>
 <div id="modal-promo-popup" class="hidden fixed inset-0 bg-slate-950/75 z-[85] flex items-center justify-center p-4 no-print" onclick="closePromoPopup()">
   <div class="relative w-full max-w-md" onclick="event.stopPropagation()">
     <button type="button" onclick="closePromoPopup()" aria-label="ปิด" class="absolute -top-3 -right-2 z-20 w-10 h-10 rounded-full bg-white text-slate-800 shadow-lg text-lg"><i class="fa-solid fa-xmark"></i></button>
@@ -757,15 +859,22 @@ input, select, textarea { min-width: 0; }
 
 <!-- MODALS -->
 <div id="modal-readymade-detail" class="hidden fixed inset-0 bg-slate-50 z-50 flex flex-col no-print">
-  <div class="p-4 bg-slate-900 text-white flex items-center justify-between gap-3 shrink-0">
-    <div class="min-w-0 flex items-center gap-3">
-      <span id="rm-modal-grand" class="text-xl text-red-400 font-extrabold tracking-wide leading-tight whitespace-nowrap promo-blink">-.-</span>
-      <h3 id="rm-modal-title" class="font-bold text-base truncate">-</h3>
+  <button id="nb-detail-close" type="button" onclick="closeReadyMadeModal()" aria-label="ปิดรายละเอียด" title="ปิดรายละเอียด"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  <nav id="nb-set-nav" class="flex items-center gap-2 bg-white p-2 border-b shrink-0" aria-label="เลือก SET ในประเภทเดียวกัน"><button type="button" id="nb-set-prev" onclick="nbSetStep(-1)" class="p-3" aria-label="SET ก่อนหน้า">❮</button><div id="nb-set-tabs" class="flex flex-1 gap-2 overflow-x-auto"></div><button type="button" id="nb-set-next" onclick="nbSetStep(1)" class="p-3" aria-label="SET ถัดไป">❯</button></nav>
+  <div id="nb-detail-summary" class="shrink-0 px-3 py-2 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-3xl mx-auto">
+      <div class="bg-white px-3 py-2 rounded-xl border border-slate-200 flex justify-between items-center gap-2">
+        <div class="min-w-0 flex-1">
+          <span class="text-xl font-bold text-blue-800 tracking-wide block leading-tight" id="rm-modal-base-code">SET</span>
+          <strong class="text-slate-900 text-xs leading-tight block break-words" id="rm-modal-base-name">-</strong>
+          <span class="block text-[11px] text-slate-500" id="rm-modal-base-size">-</span>
+        </div>
+        <strong id="rm-modal-grand" class="font-extrabold text-xl whitespace-nowrap shrink-0" style="color:#dc2626">-.-</strong>
+      </div>
     </div>
-    <button onclick="closeReadyMadeModal()" aria-label="ปิดรายละเอียด" class="px-4 h-9 rounded-full bg-red-600 hover:bg-red-500 text-white text-xs font-bold flex items-center justify-center shrink-0 ml-3 shadow">ปิด</button>
   </div>
   <div id="rm-modal-body" class="flex-1 overflow-y-auto">
-    <div class="max-w-3xl mx-auto p-4 space-y-4 text-xs">
+    <div class="max-w-3xl mx-auto p-3 space-y-3 text-xs">
       <div class="relative rounded-2xl overflow-hidden bg-slate-900 shadow-inner">
         <div id="rm-carousel-track" class="flex overflow-x-auto snap-x snap-mandatory scrollbar-none aspect-video scroll-smooth"></div>
         <button type="button" id="rm-prev" onclick="rmStep(-1)" class="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-950/60 text-white"><i class="fa-solid fa-chevron-left"></i></button>
@@ -773,21 +882,14 @@ input, select, textarea { min-width: 0; }
         <div id="rm-carousel-count" class="absolute top-2.5 right-2.5 bg-slate-950/65 text-white text-[10px] px-2.5 py-0.5 rounded-full"></div>
       </div>
       <div id="rm-thumbs" class="flex gap-2 overflow-x-auto scrollbar-none pb-1"></div>
-      <div class="bg-white p-3 rounded-xl border border-slate-200 flex justify-between items-center">
-        <div>
-          <span class="text-xl font-bold text-blue-800 tracking-wide block leading-tight" id="rm-modal-base-code">โครงสร้างหลัก</span>
-          <strong class="text-slate-900 text-sm" id="rm-modal-base-name">-</strong>
-          <span class="block text-[11px] text-slate-500" id="rm-modal-base-size">-</span>
-        </div>
-        <strong class="text-slate-900 text-sm hidden" id="rm-modal-base-price">-</strong>
-      </div>
       <p id="rm-modal-desc" class="text-[11px] text-slate-600 whitespace-pre-line leading-relaxed"></p>
       <div>
         <div class="font-bold text-slate-700 mb-2 pb-2 border-b-2 border-red-200 flex items-center justify-between">
           <span class="text-sm font-extrabold text-red-600 tracking-wide">รายการออปชั่นที่รวมอยู่ในชุด</span>
           <span id="rm-modal-opt-count" class="text-[10px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full">0 รายการ</span>
         </div>
-        <div id="rm-modal-options-list" class="space-y-2"></div>
+        <div class="grid grid-cols-2 gap-2 mb-3"><button type="button" id="nb-option-tab-details" onclick="nbDetailTab('details')" class="rounded-lg border p-2 text-xs font-bold">รายละเอียด</button><button type="button" id="nb-option-tab-images" onclick="nbDetailTab('images')" class="rounded-lg border p-2 text-xs font-bold">รูปภาพออปชั่น</button></div>
+        <div id="rm-modal-options-list" class="space-y-3"></div><div id="nb-option-images" class="hidden grid grid-cols-2 gap-2"></div>
       </div>
     </div>
   </div>
@@ -1313,7 +1415,7 @@ input, select, textarea { min-width: 0; }
 
 <script>
 const APP_ROLE = (function () {
-  const t = '';  // บน GitHub Pages ใช้ ?page=admin เพื่อเข้าหน้าแอดมิน
+  const t = '';
   if (t === 'admin' || t === 'customer') return t;
   try {
     const q = new URLSearchParams(location.search);
@@ -1382,6 +1484,7 @@ function includedAddBack(sel, inc) {   // ราคาออปชั่นใ�
 }
 
 const RM_TYPES = ['ตู้เปล่า', 'ตู้ห้องน้ำขนาดเล็ก', 'ตู้พร้อมห้องน้ำขนาดใหญ่', 'ห้องน้ำเคลื่อนที่'];
+function nbTypes(){return [...new Set([...RM_TYPES,...nbManagedTypes.map(x=>x.type),...(appState.company.houseTypes||[]).map(x=>x.type),...appState.baseSets.map(x=>normType(x.type)),...appState.readyMadeSets.map(x=>normType(x.type))].filter(Boolean))];}
 let homeTypeFilter = 'ALL';
 let dataReady = false, dataReadyCbs = [];
 function markDataReady() { dataReady = true; const cbs = dataReadyCbs; dataReadyCbs = []; cbs.forEach(f => f()); }
@@ -1394,7 +1497,7 @@ function getDefaultState() {
     provinces: [], baseSets: [], options: [], designs: [], readyMadeSets: [], portfolios: [],
     company: {
       name: 'ชื่อบริษัทของคุณ', logo: '', taxId: '', address: '', mapUrl: '',
-      phones: [], lineIds: [], watermarkEnabled: true
+      phones: [], lineIds: [], watermarkEnabled: true, showContactCard: true
     },
     currentCustomer: null,
     cart: { sets: [], shippingProvince: '', otherExpenses: 0, includeVat: false },
@@ -1469,45 +1572,62 @@ function resetDemoData() { loadDataFromServer(true); }
 const DATA_KEYS = ['baseSets', 'options', 'provinces', 'readyMadeSets', 'designs', 'portfolios'];
 let authLookupTimer = null, syncTimer = null, lastSyncedJson = '';
 
-/* ============ เชื่อมต่อ Google Sheet ผ่าน Apps Script Web App ============ */
-// ▼▼▼ วางลิงก์ Web app (ลงท้ายด้วย /exec) ที่ได้จากการ Deploy ตรงนี้ ▼▼▼
-const API_URL = 'https://script.google.com/macros/s/AKfycbykp7wJK-9WAmfFFuJ5ubMo5a3vrMy8f4Xe7_hoJxlcXms16Ihq2RYToCBZ8iGRRrSAWA/exec';
-// ▲▲▲
-const ADMIN_KEY_STORE = 'MODULUX_ADMIN_KEY';
+/* ===== เชื่อมต่อ Google Sheet ผ่าน Apps Script Web API ===== */
+// *** วาง URL ของ Web App (ลงท้ายด้วย /exec) ตรงนี้ ***
+const API_URL = 'PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE';
+const PIN_KEY = 'NB_ADMIN_PIN';
 
-function hasGS() { return /^https:\/\/script\.google\.com\/(a\/[^/]+\/)?macros\/s\/[^/]+\/exec/.test(API_URL); }
-function getAdminKey_() { try { return localStorage.getItem(ADMIN_KEY_STORE) || ''; } catch (e) { return ''; } }
-function setAdminKey_(k) { try { if (k) localStorage.setItem(ADMIN_KEY_STORE, k); else localStorage.removeItem(ADMIN_KEY_STORE); } catch (e) {} }
+function hasGS() { return !!API_URL && API_URL.indexOf('PASTE_') !== 0; }
 
-function apiPost_(fn, args, retried) {
-  const body = JSON.stringify({ fn: fn, args: args || [], key: getAdminKey_() });
-  const opts = { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, redirect: 'follow' };
-  if (body.length < 60000) opts.keepalive = true;   // ให้บันทึกทันทีแม้ผู้ใช้ปิดแท็บ
-  return fetch(API_URL, opts)
-    .then(function (r) { return r.text(); })
-    .then(function (txt) {
-      let res;
-      try { res = JSON.parse(txt); }
-      catch (e) { throw new Error('เซิร์ฟเวอร์ตอบกลับไม่ถูกต้อง — ตรวจสอบว่า Deploy เป็น Web app และตั้ง "Who has access" = Anyone'); }
-      if (res && res.ok === false && res.code === 'AUTH' && !retried && APP_ROLE === 'admin') {
-        setAdminKey_('');
-        const k = prompt('กรุณาใส่รหัสผู้ดูแลระบบ');
-        if (k) { setAdminKey_(k.trim()); return apiPost_(fn, args, true); }
+function gsCall(fn, args, onOk, onFail, quiet) {
+  if (!hasGS()) { if (!quiet) showToast('ยังไม่ได้ตั้งค่า API_URL ในไฟล์ index.html', 'error'); if (onFail) onFail(); return; }
+  const body = { fn: fn, args: args || [] };
+  if (APP_ROLE === 'admin') body.pin = sessionStorage.getItem(PIN_KEY) || '';
+  fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      if (res && res.ok === false) {
+        if (res.error === 'unauthorized') { sessionStorage.removeItem(PIN_KEY); location.reload(); return; }
+        if (!quiet) showToast('ผิดพลาด: ' + res.error, 'error');
+        if (onFail) onFail(res); return;
       }
-      return res;
+      if (onOk) onOk(res || {});
+    })
+    .catch(function (err) {
+      if (!quiet) showToast('เชื่อมต่อชีทไม่สำเร็จ: ' + (err && err.message ? err.message : err), 'error');
+      if (onFail) onFail(err);
     });
 }
 
-function gsCall(fn, args, onOk, onFail, quiet) {
-  if (!hasGS()) { if (!quiet) showToast('ยังไม่ได้ตั้งค่า API_URL (ลิงก์ Apps Script) ใน index.html', 'error'); if (onFail) onFail(); return; }
-  apiPost_(fn, args).then(function (res) {
-    if (res && res.ok === false) { if (!quiet) showToast('ผิดพลาด: ' + res.error, 'error'); if (onFail) onFail(res); return; }
-    if (onOk) onOk(res || {});
-  }, function (err) {
-    if (!quiet) showToast('เชื่อมต่อชีทไม่สำเร็จ: ' + (err && err.message ? err.message : err), 'error');
-    if (onFail) onFail(err);
+/* ===== หน้าล็อกอินแอดมิน (ตรวจรหัสที่ฝั่งเซิร์ฟเวอร์ ไม่ได้ฝังรหัสในไฟล์นี้) ===== */
+(function adminGate() {
+  if (APP_ROLE !== 'admin' || sessionStorage.getItem(PIN_KEY)) return;
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#0f172a;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Prompt,sans-serif';
+  box.innerHTML = '<form id="nb-pin-form" style="background:#fff;border-radius:20px;padding:28px;width:100%;max-width:340px;text-align:center">' +
+    '<div style="font-size:20px;font-weight:700;margin-bottom:4px">NB Container</div>' +
+    '<div style="color:#64748b;font-size:14px;margin-bottom:16px">เข้าสู่ระบบแอดมิน</div>' +
+    '<input id="nb-pin-input" type="password" inputmode="numeric" autocomplete="current-password" placeholder="รหัสผ่านแอดมิน" ' +
+    'style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #cbd5e1;border-radius:12px;font-size:16px;text-align:center;margin-bottom:10px">' +
+    '<div id="nb-pin-err" style="color:#dc2626;font-size:13px;min-height:18px;margin-bottom:6px"></div>' +
+    '<button type="submit" style="width:100%;padding:12px;border:0;border-radius:12px;background:#0f172a;color:#fff;font-weight:700;font-size:15px;cursor:pointer">เข้าสู่ระบบ</button></form>';
+  document.body.appendChild(box);
+  const form = box.querySelector('#nb-pin-form'), input = box.querySelector('#nb-pin-input'), err = box.querySelector('#nb-pin-err');
+  input.focus();
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const pin = input.value.trim();
+    if (!pin) return;
+    err.textContent = 'กำลังตรวจสอบ...';
+    fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'checkAdmin', args: [], pin: pin }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res && res.ok) { sessionStorage.setItem(PIN_KEY, pin); location.reload(); }
+        else { err.textContent = (res && res.error && res.error !== 'unauthorized') ? res.error : 'รหัสไม่ถูกต้อง'; input.value = ''; input.focus(); }
+      })
+      .catch(function () { err.textContent = 'เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ'; });
   });
-}
+})();
 
 function persistItem(col, item) {
   gsCall('saveItem', [col, item], function () { showToast('บันทึกลง Google Sheet แล้ว'); });
@@ -1546,8 +1666,29 @@ function refreshCurrentView() {
 
 function loadDataFromServer(manual) {
   if (!hasGS()) { markDataReady(); return; }
+  if(APP_ROLE==='customer' && !manual && !nbHomeRequested){
+    nbHomeRequested=true;
+    const started=performance.now();
+    const accept=res=>{
+      if(!res||!res.ok||!Array.isArray(res.categories)){fail();return;}
+      window.nbHomeMs=Math.round(performance.now()-started);
+      nbHomeCategories=res.categories;nbCatalogFailed=false;nbStoreHome(res);
+      if(res.company)appState.company=Object.assign({},getDefaultState().company,res.company);
+      applyCompanyBranding();nbUpdateContact();
+      if(appState.customerPage==='categories'){nbRenderCategories();renderPromoBanner();}
+      nbScheduleCatalog();
+    };
+    const fail=()=>{nbCatalogFailed=true;nbRenderCategories();loadDataFromServer(false);};
+    let seed=null;
+    try{const raw='';if(raw)seed=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(raw),c=>c.charCodeAt(0))));}catch(e){}
+    if(!nbSeedConsumed&&seed&&seed.ok&&Array.isArray(seed.categories)){nbSeedConsumed=true;accept(seed);}
+    else {nbSeedConsumed=true;gsCall('getHomeData',[],accept,fail,true);}
+    return;
+  }
   if (manual) showToast('กำลังโหลดข้อมูลจากชีท...');
+  const nbLoadStart = performance.now();
   gsCall('getAppData', [APP_ROLE], function (res) {
+    window.nbCatalogMs=Math.round(performance.now()-nbLoadStart);console.info('[NB] Catalog RPC ms:',window.nbCatalogMs);
     const d = res.data || {};
     DATA_KEYS.forEach(k => { appState[k] = d[k] || []; });
     appState.readyMadeSets.forEach(r => { if (r.type === 'ตู้พร้อมห้องน้ำ') r.type = 'ตู้ห้องน้ำขนาดเล็ก'; });
@@ -1555,11 +1696,13 @@ function loadDataFromServer(manual) {
     if (APP_ROLE === 'admin' && d.customerRecords) appState.customerRecords = sortRecords(d.customerRecords);
     saveStateToStorage();
     applyCompanyBranding();
-    markDataReady();
-    refreshCurrentView();
+    nbCatalogFailed=APP_ROLE==='customer' && nbHomeCategories===null;markDataReady();
+    if(APP_ROLE==='customer'){setTimeout(nbPrefetchCategories,350);}
+    if(APP_ROLE==='customer'&&appState.customerPage==='categories'&&nbHomeCategories!==null){nbUpdateContact();}else refreshCurrentView();
+    if(nbHistPending){const id=nbHistPending;nbHistPending=null;nbHistReplay=true;try{openReadyMadeDetail(id);}finally{nbHistReplay=false;}}
     if (manual) showToast('โหลดข้อมูลล่าสุดจากชีทแล้ว');
     if (APP_ROLE === 'customer' && appState.currentCustomer) restoreCustomerFromServer();
-  }, function () { markDataReady(); });
+  }, function () { if(APP_ROLE==='customer'){nbCatalogFailed=true; if(appState.customerPage==='home')nbCatalogWait();else if(appState.customerPage==='categories')nbRenderCategories();}else{markDataReady();refreshCurrentView();} });
 }
 
 function restoreCustomerFromServer() {
@@ -1582,13 +1725,18 @@ function fileToResizedDataUrl(file, maxSide, mime) {
       const img = new Image();
       img.onload = () => {
         const k = Math.min(1, maxSide / Math.max(img.width, img.height));
-        const w = Math.round(img.width * k), hh = Math.round(img.height * k);
+        const w = Math.max(1, Math.round(img.width * k)), hh = Math.max(1, Math.round(img.height * k));
         const cv = document.createElement('canvas');
         cv.width = w; cv.height = hh;
         const ctx = cv.getContext('2d');
-        if (mime === 'image/jpeg') { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, hh); }
+        if (mime !== 'image/png') { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, hh); }
         ctx.drawImage(img, 0, 0, w, hh);
-        resolve(cv.toDataURL(mime, 0.82));
+        try {
+          const quality = mime === 'image/webp' ? (maxSide >= 1600 ? 0.90 : 0.85) : 0.85;
+          let result = cv.toDataURL(mime, quality);
+          if (mime === 'image/webp' && !result.startsWith('data:image/webp;')) result = cv.toDataURL('image/jpeg', quality);
+          resolve(result);
+        } catch (err) { reject(err); }
       };
       img.onerror = reject;
       img.src = ev.target.result;
@@ -1598,10 +1746,10 @@ function fileToResizedDataUrl(file, maxSide, mime) {
   });
 }
 
-function uploadFileToDrive(file, maxSide, mime, onDone) {
+function uploadFileToDrive(file, maxSide, mime, onDone, onFail) {
   fileToResizedDataUrl(file, maxSide, mime).then(function (dataUrl) {
-    gsCall('uploadImage', [dataUrl, 'img_' + Date.now()], function (res) { onDone(res.url); });
-  }).catch(function () { showToast('อ่านไฟล์รูปไม่สำเร็จ', 'error'); });
+    gsCall('uploadImage', [dataUrl, 'img_' + Date.now()], function (res) { onDone(res.url); }, onFail);
+  }).catch(function () { showToast('อ่านไฟล์รูปไม่สำเร็จ', 'error'); if (onFail) onFail(); });
 }
 
 document.addEventListener('error', function (e) {
@@ -1616,6 +1764,8 @@ let pendingAuthDestination = '';
 let pendingBuilderSaveAfterLogin = false;
 let rmAutoSlideTimer = null;
 let tempCompanyLogo = '';
+let nbLogoUploading = false;
+let nbCompanySaving = false;
 
 function calcSetPricing(setObj) {
   const c = setObj.costs || {};
@@ -1711,7 +1861,7 @@ function applyCompanyBranding() {
   const topLogo = document.getElementById('top-global-logo-box');
   if (topLogo) topLogo.innerHTML = logoInnerHtml;
   const headerLogoBox = document.getElementById('header-company-logo-box');
-  if (headerLogoBox) headerLogoBox.innerHTML = logoInnerHtml;
+  if (headerLogoBox && headerLogoBox.dataset.brandLogo !== logoInnerHtml) { headerLogoBox.innerHTML = logoInnerHtml; headerLogoBox.dataset.brandLogo = logoInnerHtml; }
   const infoLogoBox = document.getElementById('info-comp-logo-box');
   if (infoLogoBox) infoLogoBox.innerHTML = logoInnerHtml;
 }
@@ -1722,7 +1872,7 @@ function renderProtectedImage(src, alt, heightClass = 'h-40') {
   const line = comp.lineIds?.[0] || '';
   const wmText = `${comp.name} • ${phone} • LINE: ${line}`;
   const wmHtml = comp.watermarkEnabled ? `<div class="watermark-overlay"><div class="text-[8px] text-white/80 bg-slate-950/45 px-1.5 py-0.5 rounded w-fit"><i class="fa-solid fa-shield-halved text-amber-400 mr-0.5"></i> ${comp.name}</div><div class="watermark-diagonal">${wmText}</div><div class="text-[8px] text-white/80 bg-slate-950/45 px-1.5 py-0.5 rounded w-fit self-end">โทร ${phone} | LINE: ${line}</div></div>` : '';
-  return `<div class="protected-image-wrap ${heightClass} bg-slate-200" oncontextmenu="return false;"><img src="${src}" alt="${alt}" loading="lazy" class="w-full h-full object-cover">${wmHtml}</div>`;
+  return `<div class="protected-image-wrap ${heightClass} bg-slate-200" oncontextmenu="return false;"><img data-nb-image src="${nbImageAttr(src,800)}" alt="${alt}" loading="lazy" class="w-full h-full object-cover">${wmHtml}</div>`;
 }
 
 function switchAppMode(mode) {
@@ -1738,7 +1888,7 @@ function switchAppMode(mode) {
   if (mode === 'customer') {
     cApp.classList.remove('hidden'); aApp.classList.add('hidden');
     updateCustomerHeaderBadge();
-    navigateCustomer(appState.customerPage || 'home');
+    navigateCustomer('categories');
   } else {
     cApp.classList.add('hidden'); aApp.classList.remove('hidden');
     navigateAdmin(appState.adminPage || 'dashboard');
@@ -1757,9 +1907,57 @@ function updateCustomerHeaderBadge() {
     lbl.textContent = 'ลงชื่อเข้าใช้';
   }
   badge.textContent = appState.cart.sets.length;
+  document.getElementById("nb-menu-count").textContent=badge.textContent;
 }
 
+
+let nbContactDismissed = false;
+function nbCloseContact(){nbContactDismissed=true;nbUpdateContact();}
+function nbLineLink(value){
+  const id=String(value||'').trim();
+  if (/^https:\/\/(line\.me|lin\.ee)\/[A-Za-z0-9_~@%./?=&+#-]+$/i.test(id)) return id;
+  return 'https://line.me/R/ti/p/'+(id.startsWith('@')?'':'~')+encodeURIComponent(id);
+}
+function nbUpdateContact(){
+  const bar=document.getElementById('nb-contact-bar'), app=document.getElementById('app-customer');
+  if(!bar||!app)return;
+  const show=APP_ROLE==='customer' && ['home','categories'].includes(appState.customerPage) && !nbContactDismissed;
+  bar.hidden=!show;app.classList.toggle('nb-contact-open',show);
+  document.getElementById("nb-floating-cart").hidden=!(APP_ROLE==='customer' && appState.customerPage==='home');
+  app.classList.toggle("nb-build-open",appState.customerPage==="build");
+  app.classList.toggle("nb-catalog-open",appState.customerPage==="home");
+  const c=appState.company||{};
+  const phone=String(c.phones?.[0]?.number||'0994067966').replace(/[^0-9+]/g,'');
+  const id=String(c.lineIds?.[0]||'NB_CON').trim();
+  document.getElementById('nb-contact-phone').href='tel:'+phone;
+  document.getElementById('nb-contact-line').href=nbLineLink(id);
+  nbMeasureBars();
+}
+function nbMeasureBars(){
+ const app=document.getElementById('app-customer');if(!app)return;
+ const h=app.querySelector('header'),n=app.querySelector(':scope > nav'),b=document.getElementById('nb-contact-bar');
+ if(h?.offsetHeight)app.style.setProperty('--nb-header-height',h.offsetHeight+'px');
+ if(n?.offsetHeight)app.style.setProperty('--nb-nav-height',n.offsetHeight+'px');
+ if(b?.offsetHeight)app.style.setProperty('--nb-contact-height',b.offsetHeight+'px');
+}
+document.addEventListener('DOMContentLoaded',()=>{nbMeasureBars();if('ResizeObserver' in window){const ro=new ResizeObserver(nbMeasureBars);document.querySelectorAll('#app-customer > header,#app-customer > nav,#nb-contact-bar').forEach(e=>ro.observe(e));}window.addEventListener('resize',nbMeasureBars);});
+
+function nbToggleMenu(force){const m=document.getElementById("nb-top-menu"),b=document.getElementById("mobile-user-badge");m.hidden=force===undefined?!m.hidden:!force;b.setAttribute("aria-expanded",String(!m.hidden));}
+document.addEventListener("click",e=>{if(!e.target.closest("#nb-top-menu,#mobile-user-badge"))nbToggleMenu(false);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")nbToggleMenu(false);});
+let nbHistReady=false,nbHistReplay=false,nbHistLast='',nbHistDetail=null,nbHistPending=null;
+function nbHistWrite(replace=false){
+ if(APP_ROLE!=='customer'||!nbHistReady||nbHistReplay)return;
+ const state={nb:true,page:appState.customerPage,type:homeTypeFilter,detail:nbHistDetail};const key=JSON.stringify(state);if(!replace&&key===nbHistLast)return;nbHistLast=key;
+ try{const h=window.google?.script?.history;if(h){h[replace?'replace':'push'](state,{},'');}else history[replace?'replaceState':'pushState'](state,'');}catch(e){console.warn('NB history',e);}
+}
+function nbHistApply(state){
+ if(!state?.nb)return;nbHistReplay=true;try{nbHistDetail=null;closeReadyMadeModal();homeTypeFilter=state.type||'ALL';navigateCustomer(state.page||'categories');if(state.detail){if(dataReady)openReadyMadeDetail(state.detail);else nbHistPending=state.detail;}nbHistLast=JSON.stringify(state);}finally{nbHistReplay=false;}
+}
+function nbHistInit(){if(APP_ROLE!=='customer')return;nbHistReady=true;const h=window.google?.script?.history;if(h)h.setChangeHandler(e=>nbHistApply(e.state));else window.addEventListener('popstate',e=>nbHistApply(e.state));nbHistWrite(true);}
 function navigateCustomer(page) {
+  nbToggleMenu(false);
+  if(APP_ROLE==='customer' && !dataReady && ['cart','build','info'].includes(page)){showToast('กำลังเตรียมข้อมูล กรุณารอสักครู่');return;}
   if (page === 'cart' && !appState.currentCustomer) {
     pendingAuthDestination = 'cart';
     page = 'auth';
@@ -1768,6 +1966,7 @@ function navigateCustomer(page) {
   if (appState.customerPage === 'cart' && page !== 'cart' && appState.currentCustomer) syncCartToAdminRecords(true);   // ออกจากรถเข็น → บันทึกทันที
   if (page === 'build' && !builderState.baseSetId) initNewBuilderState();
   appState.customerPage = page;
+  nbUpdateContact();
   saveStateToStorage();
   applyCompanyBranding();
   updateCustomerHeaderBadge();
@@ -1779,18 +1978,19 @@ function navigateCustomer(page) {
   const backRow = document.querySelector('#cview-auth > div:first-child');
   if (backRow) backRow.classList.toggle('hidden', gated);
   document.querySelectorAll('.mnav-btn').forEach(btn => {
-    const active = btn.getAttribute('data-mnav') === page;
+    const active = btn.getAttribute('data-mnav') === (page==='categories'?'home':page);
     btn.className = active
       ? 'mnav-btn relative flex flex-col items-center justify-center py-1 text-amber-600'
       : 'mnav-btn relative flex flex-col items-center justify-center py-1 text-slate-400';
   });
-  ['home', 'auth', 'cart', 'build', 'info'].forEach(p => {
+  ['categories', 'home', 'auth', 'cart', 'build', 'info'].forEach(p => {
     document.getElementById(`cview-${p}`).classList.add('hidden');
   });
   document.getElementById('builder-realtime-bar').classList.add('hidden');
   document.getElementById(`cview-${page}`).classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  if (page === 'home') renderMobileHome();
+  if (page === 'categories') { nbRenderCategories(); renderPromoBanner(); }
+  if (page === 'home') { if(dataReady) renderMobileHome(); else nbCatalogWait(); }
   if (page === 'auth') resetAuthFormView();
   if (page === 'cart') renderMobileCart();
   if (page === 'build') {
@@ -1804,6 +2004,7 @@ function navigateCustomer(page) {
     renderMobilePortfolio();
     renderMobileCompanyInfo();
   }
+  nbHistWrite();
 }
 
 function todayStr() {
@@ -1818,8 +2019,16 @@ function renderPromoBanner() {
   const p = appState.company.promo || {};
   const valid = p.enabled && promoStillValid(p.end);
   ['home-promo-banner', 'home-promo-slider'].forEach(id => { const b = document.getElementById(id); b.classList.add('hidden'); b.innerHTML = ''; });
-  promoImgs = valid ? (p.images || []) : [];
-  if (promoImgs.length && !promoPopupShown) { promoPopupShown = true; openPromoPopup(); }
+  renderPromoSlider(valid ? (p.images || []).filter(Boolean) : []);
+  const banner = document.getElementById('home-promo-banner');
+  if (valid && (p.title || p.text)) {
+    banner.classList.remove('hidden');
+    banner.innerHTML = `<div class="rounded-xl bg-amber-50 border border-amber-200 p-3"><div class="font-bold text-red-700">${escHtml(p.title || 'โปรโมชั่น')}</div><div class="text-xs text-slate-700 whitespace-pre-line">${escHtml(p.text || '')}</div></div>`;
+  }
+  if (!valid || !promoImgs.length) {closePromoPopup();return;}
+  if (APP_ROLE==='customer' && appState.customerPage==='categories' && nbHomeCategories!==null && !promoPopupShown) {
+    promoPopupShown=true;openPromoPopup();
+  }
 }
 
 function showPromoPop() {
@@ -1869,7 +2078,7 @@ function renderPromoSlider(images) {
   if (!images.length) { box.classList.add('hidden'); box.innerHTML = ''; return; }
   box.className = '';
   const dotsHtml = images.length > 1 ? `<div id="promo-dots" class="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5 bg-slate-950/50 px-2.5 py-1 rounded-full">${images.map((_, i) => `<span class="h-1.5 rounded-full transition-all ${i === 0 ? 'w-3 bg-amber-400' : 'w-1.5 bg-white/60'}"></span>`).join('')}</div>` : '';
-  box.innerHTML = `<div class="relative rounded-2xl overflow-hidden bg-slate-900 shadow-md"><div class="promo-blink absolute top-2 left-2 z-10 bg-red-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow flex items-center gap-1"><i class="fa-solid fa-bullhorn"></i>โปรโมชั่น</div><div id="promo-track" class="flex overflow-x-auto snap-x snap-mandatory scrollbar-none scroll-smooth aspect-video">${images.map((src, i) => `<div class="w-full shrink-0 snap-center h-full bg-slate-900 cursor-pointer" onclick="openPromoLightbox(${i})"><img src="${src}" alt="โปรโมชั่น" class="w-full h-full object-contain"></div>`).join('')}</div>${dotsHtml}<div class="absolute bottom-2 right-2 bg-slate-950/60 text-white text-[10px] px-2 py-0.5 rounded-full pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>แตะเพื่อขยาย</div></div>`;
+  box.innerHTML = `<div class="relative rounded-2xl overflow-hidden bg-slate-900 shadow-md"><div class="promo-blink absolute top-2 left-2 z-10 bg-red-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow flex items-center gap-1"><i class="fa-solid fa-bullhorn"></i>โปรโมชั่น</div><div id="promo-track" class="flex overflow-x-auto snap-x snap-mandatory scrollbar-none scroll-smooth aspect-video">${images.map((src, i) => `<div class="w-full shrink-0 snap-center h-full bg-slate-900 cursor-pointer" onclick="openPromoLightbox(${i})"><img loading="lazy" decoding="async" src="${src}" alt="โปรโมชั่น" class="w-full h-full object-contain"></div>`).join('')}</div>${dotsHtml}<div class="absolute bottom-2 right-2 bg-slate-950/60 text-white text-[10px] px-2 py-0.5 rounded-full pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>แตะเพื่อขยาย</div></div>`;
   if (images.length < 2) return;
   const track = document.getElementById('promo-track');
   const dots = document.getElementById('promo-dots');
@@ -1934,14 +2143,47 @@ function escHtml(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+
+// V6.2: bounded, session-only image prefetch and diagnostics.
+const nbImageCache=new Map(), nbImageQueue=new Map(), nbImageStats=[];
+let nbImageActive=0, nbImageTimer=0;
+function nbImageURL(raw,width){
+  if(!raw)return '';
+  try{const u=new URL(raw,location.href);if(u.hostname==='drive.google.com'&&u.pathname==='/thumbnail'&&u.searchParams.has('id')){u.searchParams.set('sz','w'+width);return u.href;}}catch(e){}
+  return raw;
+}
+function nbCoverWidth(){const w=Math.min(innerWidth,1200)/(innerWidth>=1024?3:innerWidth>=640?2:1);return w*(devicePixelRatio||1)<=800?800:1280;}
+function nbImageAttr(raw,width){return escHtml(nbImageURL(raw,width)).replace(/"/g,'&quot;');}
+function nbImageRecord(url,ms,status,kind){nbImageStats.push({url,ms:Math.round(ms),status,kind});if(nbImageStats.length>250)nbImageStats.shift();}
+function nbImagePump(){
+  if(document.hidden)return;
+  while(nbImageActive<2&&nbImageQueue.size){
+    const [url]=[...nbImageQueue.entries()].sort((a,b)=>b[1]-a[1])[0];nbImageQueue.delete(url);
+    if(nbImageCache.has(url))continue;
+    const img=new Image(),start=performance.now();nbImageActive++;img.decoding='async';img.fetchPriority='low';
+    const entry={img,ready:false};nbImageCache.set(url,entry);
+    let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(timer);nbImageActive--;nbImageRecord(url,performance.now()-start,ok?'ok':'error','prefetch');if(ok){entry.ready=true;}else{nbImageCache.delete(url);img.removeAttribute('src');}for(const [k,v] of nbImageCache){if(nbImageCache.size<=24)break;if(v.ready)nbImageCache.delete(k);}nbImagePump();};
+    const timer=setTimeout(()=>finish(false),15000);
+    img.onload=()=>{if(img.decode)img.decode().catch(()=>{}).then(()=>finish(true));else finish(true);};img.onerror=()=>finish(false);img.src=url;
+  }
+}
+function nbPrefetch(raw,width,priority=1){if(navigator.connection?.saveData||/^(slow-2g|2g)$/.test(navigator.connection?.effectiveType||''))return;const url=nbImageURL(raw,width);if(!url||nbImageCache.has(url))return;nbImageQueue.set(url,Math.max(priority,nbImageQueue.get(url)||0));while(nbImageQueue.size>40)nbImageQueue.delete([...nbImageQueue.entries()].sort((a,b)=>a[1]-b[1])[0][0]);clearTimeout(nbImageTimer);nbImageTimer=setTimeout(nbImagePump,180);}
+function nbPrefetchSet(rm,priority=1){if(!rm)return;const base=appState.baseSets.find(x=>x.id===rm.baseSetId);nbPrefetch(rm.images?.[0]||base?.images?.[0]||IMGS.set1,nbCoverWidth(),priority);}
+function nbPrefetchCategories(){const sorted=appState.readyMadeSets.slice().sort((a,b)=>calcReadyMadePrice(a).totalSell-calcReadyMadePrice(b).totalSell);const seen=new Set();for(const rm of sorted){nbPrefetchSet(rm,seen.has(rm.type)?1:3);seen.add(rm.type);}}
+function nbWatchImage(img){if(img.dataset.nbWatched)return;img.dataset.nbWatched='1';const start=performance.now();const finish=ok=>{img.classList.remove('nb-image-pending');nbImageRecord(img.currentSrc||img.src,performance.now()-start,ok?'ok':'error','visible');};if(img.complete){finish(Boolean(img.naturalWidth));return;}img.classList.add('nb-image-pending');img.addEventListener('load',()=>finish(true),{once:true});img.addEventListener('error',()=>finish(false),{once:true});}
+window.nbImageReport=()=>{const rows=nbImageStats.slice();console.table(rows);const summary=['visible','prefetch'].map(kind=>{const a=rows.filter(x=>x.kind===kind),ok=a.filter(x=>x.status==='ok');return {kind,total:a.length,errors:a.length-ok.length,averageMs:ok.length?Math.round(ok.reduce((s,x)=>s+x.ms,0)/ok.length):null};});console.table(summary);return {summary,rows,catalogMs:window.nbCatalogMs??null};};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)nbImagePump();});
+document.addEventListener('DOMContentLoaded',()=>{const observer=new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes){if(n.nodeType!==1)continue;if(n.matches('img[data-nb-image]'))nbWatchImage(n);n.querySelectorAll('img[data-nb-image]').forEach(nbWatchImage);}});observer.observe(document.body,{childList:true,subtree:true});document.querySelectorAll('img[data-nb-image]').forEach(nbWatchImage);});
+
 let homeCardTimer = null;
 let rmcObserver = null;
 
 function homeCardStep(d) {
   const g = document.getElementById('mobile-readymade-sets-grid');
-  const c = g && g.querySelector('[data-rmc-card]');
+  const c = g && g.querySelector('.nb-v5-slot');
   if (!c) return;
-  g.scrollBy({ left: d * (c.offsetWidth + 14), behavior: 'smooth' });
+  if(g.onpointerdown) g.onpointerdown();
+  g.scrollBy({ left: d * (c.offsetWidth + 16), behavior: 'smooth' });
 }
 
 function rmcMark(id, i) {
@@ -1958,7 +2200,7 @@ function rmcOnScroll(id) {
   if (t && t.clientWidth > 0) rmcMark(id, Math.round(t.scrollLeft / t.clientWidth));
 }
 
-function onHomeTypeFilter(v) { homeTypeFilter = v; renderReadyMadeCards(); }
+function onHomeTypeFilter(v) { homeTypeFilter = v; renderReadyMadeCards(); nbHistWrite(); }
 
 // หยุดสไลด์อัตโนมัติถาวรของการ์ดนี้ เมื่อผู้ใช้แตะ/เลื่อน/กดเอง
 function rmcStop(id) {
@@ -1980,80 +2222,158 @@ function renderReadyMadeCards() {
   const sel = document.getElementById('home-rm-type-filter');
   if (sel) {
     sel.classList.toggle('hidden', !appState.readyMadeSets.length);
-    sel.innerHTML = '<option value="ALL">ทุกประเภท</option>' + RM_TYPES.map(t => `<option value="${t}" ${homeTypeFilter === t ? 'selected' : ''}>${t}</option>`).join('');
+    sel.innerHTML = '<option value="ALL">ทุกประเภท</option>' + nbTypes().map(t => `<option value="${escHtml(t)}" ${homeTypeFilter === t ? 'selected' : ''}>${escHtml(t)}</option>`).join('');
   }
   const grid = document.getElementById('mobile-readymade-sets-grid');
-  const list = appState.readyMadeSets.filter(rm => homeTypeFilter === 'ALL' || rm.type === homeTypeFilter).sort((a, b) => calcReadyMadePrice(a).totalSell - calcReadyMadePrice(b).totalSell);
+  const tabs = document.getElementById('home-set-tabs');
+  tabs.replaceChildren();
+  grid.onscroll = null;
+  if (window.nbHomeResize) window.nbHomeResize.disconnect();
+  const prices = new Map();
+  const list = appState.readyMadeSets.filter(rm => homeTypeFilter === 'ALL' || rm.type === homeTypeFilter);
+  list.forEach(rm => prices.set(rm, calcReadyMadePrice(rm)));
+  list.sort((a,b) => prices.get(a).totalSell - prices.get(b).totalSell);
+  if (!list.length && !dataReady) {
+    grid.innerHTML = Array.from({length:3},()=>'<div class="nb-skeleton" aria-label="กำลังโหลดสินค้า"><span></span><span></span><span style="width:65%"></span></div>').join('');
+    return;
+  }
   if (!list.length) {
     grid.innerHTML = appState.readyMadeSets.length ? '<div class="w-full text-center text-xs text-slate-400 bg-white border border-dashed border-slate-300 rounded-2xl py-6">ยังไม่มีชุดสำเร็จรูปในประเภทนี้</div>' : '';
     return;
   }
-  grid.innerHTML = list.map(rm => {
-    const calc = calcReadyMadePrice(rm);
-    const id = rm.id;
-    const imgs = rm.images && rm.images.length ? rm.images : [calc.base?.images?.[0] || IMGS.set1];
-    const slides = imgs.map(src => `<div class="w-full shrink-0 snap-center h-full bg-slate-900 cursor-pointer" onclick="openReadyMadeDetail('${id}')"><img src="${src}" class="w-full h-full object-contain"></div>`).join('');
-    const thumbs = imgs.length > 1 ? `<div class="flex gap-1.5 overflow-x-auto scrollbar-none px-3 pt-2">${imgs.map((src, i) => `<button type="button" onclick="rmcGo('${id}', ${i})" class="rmc-th-${id} shrink-0 w-14 h-11 rounded-lg overflow-hidden border-2 border-transparent opacity-60 transition"><img src="${src}" class="w-full h-full object-cover"></button>`).join('')}</div>` : '';
-    const opts = renderReadyMadeOptionGroups(rm, 'compact');
-    const priceHtml = calc.hasPromo
-      ? `<span class="block text-[10px] text-slate-400 font-normal">ราคาปกติ <s>${formatMoney(calc.fullSell)}</s> บาท</span><span class="block text-[10px] text-red-600 font-semibold">ลดเหลือ</span><span class="text-red-600">${formatMoney(calc.totalSell)} บาท</span>`
-      : `${formatMoney(calc.totalSell)} บาท`;
-    const promoBadge = calc.hasPromo ? '<div class="promo-blink absolute top-2 left-2 z-10 bg-gradient-to-r from-red-600 to-rose-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg ring-2 ring-white/80 flex items-center gap-1"><i class="fa-solid fa-fire"></i>โปรโมชั่น</div>' : '';
-    const typeBadge = rm.type ? `<span class="text-[9px] font-bold bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full">${escHtml(rm.type)}</span>` : '';
-    return `<div data-rmc-card="${id}" class="w-[86%] sm:w-[26rem] shrink-0 snap-start bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between"><div><div class="relative bg-slate-900">${promoBadge}<div id="rmc-track-${id}" onscroll="rmcOnScroll('${id}')" ontouchstart="rmcStop('${id}')" onpointerdown="rmcStop('${id}')" onwheel="rmcStop('${id}')" class="flex overflow-x-auto snap-x snap-mandatory scrollbar-none aspect-video scroll-smooth">${slides}</div>${imgs.length > 1 ? `<div id="rmc-count-${id}" class="absolute top-2 right-2 bg-slate-950/65 text-white text-[10px] px-2 py-0.5 rounded-full pointer-events-none">1 / ${imgs.length}</div>` : ''}</div>${thumbs}<div class="p-3.5 space-y-2.5 cursor-pointer" onclick="openReadyMadeDetail('${id}')"><div class="flex items-start justify-between gap-3"><div class="min-w-0">${rm.code ? `<div class="font-bold text-base text-blue-800 tracking-wide leading-tight">${escHtml(rm.code)}</div>` : ''}<h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug mt-0.5">${escHtml(rm.title)}</h3></div><div class="text-right shrink-0 leading-tight"><span class="font-bold text-base text-amber-600">${priceHtml}</span></div></div>${opts ? `<div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100"><div class="text-sm sm:text-base font-extrabold text-red-600 tracking-wide mb-2 pb-2 border-b-2 border-red-200">ออปชั่นที่ได้รับในชุดนี้</div>${opts}</div>` : ''}<p class="text-[11px] text-slate-600 leading-relaxed whitespace-pre-line">${escHtml(rm.desc)}</p></div></div><div class="px-3.5 pb-3.5 pt-2 border-t border-slate-100 grid grid-cols-2 gap-2"><button type="button" onclick="customizeReadyMadeSet('${id}')" class="py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs font-bold hover:bg-slate-100">เลือกวัสดุเพิ่มเติม</button><button type="button" onclick="addReadyMadeToCart('${id}')" class="py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow">+ เพิ่มลงรถเข็น</button></div></div>`;
-  }).join('');
-  list.forEach(rm => rmcMark(rm.id, 0));
-
-  // ข้อ 6: เลื่อนเฉพาะการ์ดที่เห็นบนจอตั้งแต่ครึ่งใบขึ้นไป
-  const cards = grid.querySelectorAll('[data-rmc-card]');
-  if ('IntersectionObserver' in window) {
-    rmcObserver = new IntersectionObserver(entries => {
-      entries.forEach(en => { en.target.dataset.vis = en.intersectionRatio >= 0.5 ? '1' : '0'; });
-    }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
-    cards.forEach(c => rmcObserver.observe(c));
-  } else {
-    cards.forEach(c => { c.dataset.vis = '1'; });
-  }
-  // ข้อ 7: เลื่อนอัตโนมัติ 3 วินาที/ภาพ จนกว่าผู้ใช้จะเลื่อนเอง
-  homeCardTimer = setInterval(() => {
-    document.querySelectorAll('[data-rmc-card]').forEach(card => {
-      if (card.dataset.vis !== '1') return;
-      const t = card.querySelector('[id^="rmc-track-"]');
-      if (!t || !t.clientWidth || t.dataset.stopped === '1') return;
-      const n = t.children.length;
-      if (n < 2) return;
-      const next = (Math.round(t.scrollLeft / t.clientWidth) + 1) % n;
-      t.scrollTo({ left: next * t.clientWidth, behavior: 'smooth' });
+  // V5: lightweight slots; mount only visible cards and immediate neighbours.
+  grid.innerHTML = list.map((rm,i) => `<div class="nb-v5-slot" data-index="${i}"></div>`).join('');
+  grid.scrollLeft = 0;
+  const slots = Array.from(grid.children);
+  const tabButtons = list.map((rm,i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = rm.code || rm.title;
+    b.className = 'shrink-0 rounded-lg border px-2 py-1 text-xs font-bold';
+    b.addEventListener('click', () => {
+      requestedTab = i;
+      mount(i);
+      grid.scrollTo({left:slots[i].offsetLeft-slots[0].offsetLeft,behavior:'smooth'});
+      markTab(i);
     });
-  }, 3000);
+    tabs.appendChild(b); return b;
+  });
+  let selectedTab = -1, requestedTab = null;
+  function markTab(i) {
+    if (selectedTab === i) return;
+    selectedTab = i;
+    tabButtons.forEach((b,k) => {
+      b.className = 'shrink-0 rounded-lg border px-2 py-1 text-xs font-bold ' + (k===i?'bg-slate-900 text-white border-slate-900':'bg-white text-slate-700 border-slate-300');
+      b.setAttribute('aria-pressed',String(k===i));
+    });
+    const b=tabButtons[i]; if(b) tabs.scrollTo({left:b.offsetLeft-tabs.offsetLeft-tabs.clientWidth/2+b.offsetWidth/2,behavior:'smooth'});
+  }
+  const mount = i => {
+    const slot = slots[i]; if (!slot || slot.firstElementChild) return;
+    const rm = list[i], calc = prices.get(rm);
+    const cover = (rm.images || [])[0] || calc.base?.images?.[0] || IMGS.set1;
+    slot.innerHTML = `<article data-rmc-card class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm"><button type="button" class="block w-full nb-cover-button" aria-label="ดูรายละเอียด"><img data-nb-image decoding="async" fetchpriority="${i===selectedTab?'high':'auto'}" src="${nbImageAttr(cover,nbCoverWidth())}" class="nb-home-cover w-full object-contain" alt=""></button><div class="nb-card-summary p-3.5 flex items-start justify-between gap-2"><div class="min-w-0"><div class="font-bold text-blue-800 text-base">${escHtml(rm.code)}</div><h3 class="font-bold text-slate-900">${escHtml(rm.title)}</h3><div class="text-xs text-slate-500 mt-1">${escHtml(calc.base?.sizeType || '')}</div></div><div class="text-right shrink-0 font-bold text-red-600">${calc.hasPromo ? `<div class="text-xs text-slate-500"><s>${formatMoney(calc.fullSell)}</s></div>` : ''}${formatMoney(calc.totalSell)}.-</div></div><div class="nb-card-action px-3.5 pb-3.5 pt-2 border-t border-slate-100"><button type="button" class="w-full py-3 rounded-xl bg-slate-900 text-white text-sm font-bold">ดูรายละเอียดเพิ่มเติม <i class="fa-solid fa-chevron-right ml-1"></i></button></div></article>`;
+    slot.querySelector('article').addEventListener('click',e=>{
+      const action=e.target.closest('[data-action]')?.dataset.action;
+      if(action==='customize') customizeReadyMadeSet(rm.id);
+      else if(action==='cart') addReadyMadeToCart(rm.id);
+      else openReadyMadeDetail(rm.id);
+    });
+  };
+  const update = () => {
+    const left=grid.scrollLeft, right=left+grid.clientWidth;
+    const visible=slots.map((slot,i)=>({i,x:slot.offsetLeft,w:slot.offsetWidth})).filter(v=>v.x+v.w>left+1 && v.x<right-1);
+    const first=visible.length?visible[0].i:0, last=visible.length?visible[visible.length-1].i:0;
+    if(requestedTab !== null && requestedTab >= first && requestedTab <= last) markTab(requestedTab);
+    else markTab(first);
+    slots.forEach((slot,i)=>{if(i>=first-1 && i<=last+1) mount(i); else slot.replaceChildren();});
+    if(grid.clientWidth>0){nbPrefetchSet(list[first],3,true);nbPrefetchSet(list[last+1],2);nbPrefetchSet(list[first-1],1);}
+  };
+  grid.onpointerdown=()=>{requestedTab=null;};
+  grid.onwheel=()=>{requestedTab=null;};
+  grid.onscroll=update;
+  if (window.nbHomeResize) window.nbHomeResize.disconnect();
+  if ('ResizeObserver' in window) { window.nbHomeResize=new ResizeObserver(update); window.nbHomeResize.observe(grid); }
+  update();
+
 }
 
 function renderHomeEmptyStates() {
   const note = t => `<div class="w-full text-center text-xs text-slate-400 bg-white border border-dashed border-slate-300 rounded-2xl py-6">${t}</div>`;
-  if (!appState.readyMadeSets.length) document.getElementById('mobile-readymade-sets-grid').innerHTML = note('ยังไม่มีชุด Set สำเร็จรูป (เพิ่มได้ที่หน้าแอดมิน > ชุด Set สำเร็จรูป)');
+  if (dataReady && !appState.readyMadeSets.length) document.getElementById('mobile-readymade-sets-grid').innerHTML = note('ยังไม่มีชุด Set สำเร็จรูป (เพิ่มได้ที่หน้าแอดมิน > ชุด Set สำเร็จรูป)');
   const ds = document.getElementById('home-designs-section');
-  if (ds) ds.classList.toggle('hidden', appState.company.showDesigns === false || !appState.designs.length);
+  if(ds)ds.classList.add('hidden');const action=document.getElementById('nb-design-action');if(action)action.hidden=appState.company.showDesigns===false;
 }
 
 function renderHomeCompanyCard() {
   const box = document.getElementById('home-company-card');
   if (!box) return;
   const c = appState.company;
+  box.hidden = c.showContactCard === false;
+  if(box.hidden){box.replaceChildren();return;}
   const logo = c.logo ? `<img src="${c.logo}" alt="${c.name}" class="w-full h-full object-cover">` : '<i class="fa-solid fa-cubes"></i>';
-  const phones = (c.phones || []).map(p => `<a href="tel:${p.number}" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/20 active:scale-[0.98] transition rounded-xl px-3 py-2.5"><span class="w-9 h-9 rounded-full bg-emerald-500 text-white flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-phone"></i></span><span class="min-w-0"><span class="block text-[10px] text-slate-400 truncate">${p.label || 'โทรติดต่อ'}</span><span class="block font-bold text-sm text-white">${p.number}</span></span></a>`).join('');
+  const phones = (c.phones || []).map(p => `<a href="tel:${String(p.number).replace(/[^0-9+]/g,'')}" target="_top" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/20 active:scale-[0.98] transition rounded-xl px-3 py-2.5"><span class="w-9 h-9 rounded-full bg-emerald-500 text-white flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-phone"></i></span><span class="min-w-0"><span class="block text-[10px] text-slate-400 truncate">${p.label || 'โทรติดต่อ'}</span><span class="block font-bold text-sm text-white">${p.number}</span></span></a>`).join('');
   const lines = (c.lineIds || []).map(l => {
-    const id = String(l);
-    const href = id.startsWith('@') ? 'https://line.me/R/ti/p/' + encodeURIComponent(id) : 'https://line.me/ti/p/~' + encodeURIComponent(id);
+    const id = String(l).trim();
+    const href = nbLineLink(id);
     return `<a href="${href}" target="_blank" rel="noopener" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/20 active:scale-[0.98] transition rounded-xl px-3 py-2.5"><span class="w-9 h-9 rounded-full bg-green-500 text-white flex items-center justify-center text-base shrink-0"><i class="fa-brands fa-line"></i></span><span class="min-w-0"><span class="block text-[10px] text-slate-400">LINE Official</span><span class="block font-bold text-sm text-white truncate">${id}</span></span></a>`;
   }).join('');
   box.innerHTML = `<div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 text-white p-5 shadow-lg border border-slate-700 space-y-4"><div class="flex items-center gap-3"><div class="w-14 h-14 rounded-2xl bg-slate-950 text-amber-400 flex items-center justify-center text-2xl overflow-hidden border border-amber-500/40 shrink-0">${logo}</div><div class="min-w-0"><div class="text-[10px] font-bold text-amber-400 uppercase tracking-wide">ติดต่อเรา</div><h3 class="font-bold text-base leading-snug">${c.name}</h3>${c.taxId ? `<div class="text-[11px] text-slate-400">เลขประจำตัวผู้เสียภาษี ${c.taxId}</div>` : ''}</div></div>${c.address ? `<div class="flex items-start gap-2.5 text-xs text-slate-300 font-sarabun leading-relaxed"><i class="fa-solid fa-location-dot text-amber-400 mt-0.5"></i><span>${c.address}</span></div>` : ''}${(phones || lines) ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${phones}${lines}</div>` : ''}${c.mapUrl ? `<a href="${c.mapUrl}" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition"><i class="fa-solid fa-map-location-dot"></i>เปิดแผนที่ Google Maps</a>` : ''}</div>`;
 }
 
+let nbHomeRequested=false, nbHomeCategories=null, nbCatalogFailed=false, nbSeedConsumed=false;
+const NB_HOME_STORAGE='NB_PUBLIC_HOME_V1';
+function nbStoreHome(res){
+  try{
+    const company={};
+    for(const k of ['name','logo','taxId','address','mapUrl','phones','lineIds','watermarkEnabled','promo','showContactCard'])if(res.company&&Object.prototype.hasOwnProperty.call(res.company,k))company[k]=res.company[k];
+    const categories=res.categories.map(c=>({type:c.type,label:c.label,code:c.code,count:c.count,image:c.image,desc:c.desc}));
+    localStorage.setItem(NB_HOME_STORAGE,JSON.stringify({ts:Date.now(),categories,company}));
+  }catch(e){}
+}
+let nbCatalogTimer=null;
+function nbScheduleCatalog(){
+  let started=false;
+  const start=()=>{if(started)return;started=true;clearTimeout(nbCatalogTimer);nbCatalogTimer=null;loadDataFromServer(false);};
+  nbCatalogTimer=setTimeout(start,650);
+  const imgs=[...document.querySelectorAll('#nb-category-grid img')].slice(0,2);
+  Promise.all(imgs.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{
+    img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true});
+  }))).then(()=>setTimeout(start,0));
+  // If a customer chooses a category, start catalog immediately.
+  nbStartPendingCatalog=start;
+}
+let nbStartPendingCatalog=null;
+function nbRestoreHome(){
+  try{
+    const c=JSON.parse(localStorage.getItem(NB_HOME_STORAGE)||'null');
+    if(!c||!Array.isArray(c.categories)||!c.company||Date.now()-c.ts>86400000)return;
+    nbHomeCategories=c.categories;
+    // Do not open an old cached promotion popup before server confirmation.
+    appState.company=Object.assign({},getDefaultState().company,c.company,{promo:{enabled:false}});
+  }catch(e){}
+}
+function nbLocalCategories(){
+ const m=new Map(); const get=t=>{t=normType(t);if(!t)return null;if(!m.has(t))m.set(t,{type:t,count:0,image:'',code:''});return m.get(t);};
+ appState.baseSets.forEach(s=>{const c=get(s.type);if(c&&!c.image)c.image=s.images?.[0]||'';});
+ appState.readyMadeSets.forEach(s=>{const c=get(s.type);if(!c)return;c.count++;if(!c.image)c.image=s.images?.[0]||'';if(!c.code)c.code=String(s.code||'').split('-')[0];});
+ (appState.company.houseTypes||[]).forEach((s,i)=>{const c=get(s.type);if(c)Object.assign(c,{label:s.label,image:s.image||c.image,desc:s.desc,hidden:s.hidden,order:i});});
+ return [...m.values()].filter(c=>!c.hidden&&(c.count||c.label)).sort((a,b)=>(a.order??999)-(b.order??999)||String(a.code).localeCompare(String(b.code)));
+}
+function nbRenderCategories(){
+ const grid=document.getElementById('nb-category-grid');if(!grid)return;grid.replaceChildren();
+ const list=nbHomeCategories||[];
+ if(!list.length){grid.textContent=nbCatalogFailed?'โหลดข้อมูลไม่สำเร็จ กรุณาลองใหม่':nbHomeCategories?'ไม่พบประเภทบ้าน':'กำลังโหลดประเภทบ้าน…';if(nbCatalogFailed){const b=document.createElement('button');b.textContent='ลองใหม่';b.onclick=()=>{nbHomeRequested=false;nbCatalogFailed=false;loadDataFromServer(false);};grid.append(b);}return;}
+ list.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='text-left bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm';const img=document.createElement('img');img.dataset.nbImage="1";img.fetchPriority=grid.children.length<2?"high":"low";img.loading=grid.children.length<2?"eager":"lazy";img.src=nbImageURL(c.image||IMGS.set1,480);img.alt=c.label||c.type;img.decoding='async';img.className='w-full aspect-video object-cover';const body=document.createElement('div');body.className='p-3';const title=document.createElement('div');title.className='font-bold text-sm text-slate-900';title.textContent=c.label||((c.code?c.code+' — ':'')+c.type);const count=document.createElement('div');count.className='text-xs text-slate-500 mt-1';count.textContent=c.count+' ชุดสำเร็จรูป';body.append(title,count);if(c.desc){const d=document.createElement('div');d.className='text-xs text-slate-500';d.textContent=c.desc;body.append(d);}b.append(img,body);b.onclick=()=>{homeTypeFilter=c.type;navigateCustomer('home');if(nbStartPendingCatalog)nbStartPendingCatalog();};grid.append(b);});
+}
+function nbCatalogWait(){const grid=document.getElementById('mobile-readymade-sets-grid');document.getElementById('home-set-tabs').replaceChildren();document.getElementById('home-rm-type-filter').replaceChildren();grid.innerHTML='<div class="p-6 text-center text-sm">'+(nbCatalogFailed?'โหลดข้อมูลไม่สำเร็จ <button onclick="loadDataFromServer(true)" class="underline">ลองใหม่</button>':'กำลังเตรียมชุดบ้าน…')+'</div>';}
+function nbAddTypeRow(c){const row=document.createElement('div');row.className='border rounded-xl p-3 grid gap-2';row.innerHTML='<input class="nb-type border rounded p-2" placeholder="ชื่อประเภท (ตรงกับ SET)"><input class="nb-label border rounded p-2" placeholder="ชื่อแสดง เช่น A — ตู้โล่ง"><input class="nb-image border rounded p-2" placeholder="URL ภาพปก"><input class="nb-desc border rounded p-2" placeholder="คำอธิบาย"><label><input class="nb-hide" type="checkbox"> ซ่อนจากหน้าแรก</label><button type="button" class="text-red-600" onclick="this.parentElement.remove()">ลบการตั้งค่าประเภท</button>';for(const k of ['type','label','image','desc'])row.querySelector('.nb-'+k).value=c[k]||'';row.querySelector('.nb-hide').checked=!!c.hidden;document.getElementById('nb-admin-types').append(row);}
+function nbReadTypeRows(){return [...document.querySelectorAll('#nb-admin-types > div')].map(r=>({type:r.querySelector('.nb-type').value.trim(),label:r.querySelector('.nb-label').value.trim(),image:r.querySelector('.nb-image').value.trim(),desc:r.querySelector('.nb-desc').value.trim(),hidden:r.querySelector('.nb-hide').checked})).filter(c=>c.type);}
 function renderMobileHome() {
-  renderPromoBanner();
+  nbUpdateContact();
   setTimeout(renderHomeEmptyStates, 0);
   renderReadyMadeCards();
-  document.getElementById('mobile-design-carousel').innerHTML = appState.designs.map(d => `<div onclick="openDesignAlbum('${d.id}')" class="w-60 sm:w-64 shrink-0 snap-start bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md active:scale-[0.98] transition cursor-pointer">${renderProtectedImage(d.images?.[0] || IMGS.set1, d.title, 'h-36')}<div class="p-3"><div class="flex items-center justify-between gap-1"><h3 class="font-bold text-slate-900 text-xs sm:text-sm truncate">${d.title}</h3><span class="text-[10px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-600 shrink-0">${d.images?.length || 0} รูป</span></div><p class="text-[11px] text-slate-500 mt-1 line-clamp-1 font-sarabun">${d.desc}</p>${d.price > 0 ? `<div class="mt-1.5 flex items-baseline justify-between"><span class="text-[10px] text-slate-400">ราคาขาย</span><span class="font-bold text-amber-600 text-sm">${formatMoney(d.price)} บาท</span></div>` : ''}</div></div>`).join('');
+  document.getElementById('mobile-design-carousel').innerHTML = []; /* gallery opens on demand */
+  void [].map(d => `<div onclick="openDesignAlbum('${d.id}')" class="w-60 sm:w-64 shrink-0 snap-start bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md active:scale-[0.98] transition cursor-pointer">${renderProtectedImage(d.images?.[0] || IMGS.set1, d.title, 'h-36')}<div class="p-3"><div class="flex items-center justify-between gap-1"><h3 class="font-bold text-slate-900 text-xs sm:text-sm truncate">${d.title}</h3><span class="text-[10px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-600 shrink-0">${d.images?.length || 0} รูป</span></div><p class="text-[11px] text-slate-500 mt-1 line-clamp-1 font-sarabun">${d.desc}</p>${d.price > 0 ? `<div class="mt-1.5 flex items-baseline justify-between"><span class="text-[10px] text-slate-400">ราคาขาย</span><span class="font-bold text-amber-600 text-sm">${formatMoney(d.price)} บาท</span></div>` : ''}</div></div>`).join('');
   renderHomeCompanyCard();
 }
 
@@ -2085,47 +2405,74 @@ function rmStep(d) {
   rmGoTo((cur + d + rmGalleryN) % rmGalleryN);
 }
 
+let nbDetailList=[], nbDetailIndex=0;
+function nbSetStep(d){ const rm=nbDetailList[nbDetailIndex+d]; if(rm) openReadyMadeDetail(rm.id); }
+function nbSetNavigation(rm){
+  nbDetailList=appState.readyMadeSets.filter(x=>x.type===rm.type).sort((a,b)=>String(a.code||a.title).localeCompare(String(b.code||b.title),undefined,{numeric:true}));
+  nbDetailIndex=nbDetailList.findIndex(x=>x.id===rm.id);
+  const tabs=document.getElementById('nb-set-tabs'); tabs.replaceChildren();
+  nbDetailList.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x.code||x.title;b.className='shrink-0 px-4 py-2 rounded-lg font-bold '+(i===nbDetailIndex?'bg-blue-900 text-white':'bg-slate-100 text-slate-700');b.setAttribute('aria-current',i===nbDetailIndex?'true':'false');b.onclick=()=>openReadyMadeDetail(x.id);tabs.append(b);});
+  document.getElementById('nb-set-prev').disabled=nbDetailIndex<=0;
+  document.getElementById('nb-set-next').disabled=nbDetailIndex>=nbDetailList.length-1;
+  const body=document.getElementById('rm-modal-body');body.scrollTop=0;
+  let start=null;
+  body.ontouchstart=e=>{start=e.touches.length===1&&!e.target.closest('button,input,select,textarea,#rm-carousel-track,#rm-thumbs')?[e.touches[0].clientX,e.touches[0].clientY]:null;};
+  body.ontouchend=e=>{if(!start)return;const dx=e.changedTouches[0].clientX-start[0],dy=e.changedTouches[0].clientY-start[1];start=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5)nbSetStep(dx<0?1:-1);};
+  body.ontouchcancel=()=>{start=null;};
+}
+function nbDetailImages(rm,base){
+  const photos=(rm.images||[]).filter(Boolean); if(!photos.length)photos.push(...(base?.images||[]).filter(Boolean));
+  if(!photos.length)photos.push(IMGS.set1);
+  const entries=photos.map(src=>({src,label:'',isOption:false}));
+  (rm.options||[]).forEach(it=>{if(Number(it.qty??1)<=0)return;const o=appState.options.find(x=>x.id===it.optId);if(o)(o.images||[]).filter(Boolean).forEach(src=>{if(src!==PLACEHOLDER)entries.push({src,label:(o.name||'ออปชั่น')+' · '+Number(it.qty??1)+' '+(o.unit||'รายการ'),isOption:true});});});
+  const seen=new Set();return entries.filter(x=>{const k=nbImageURL(x.src,1280)+"|"+x.label;if(seen.has(k))return false;seen.add(k);return true;});
+}
+function nbDetailTab(tab){
+  document.getElementById('rm-modal-options-list').classList.toggle('hidden',tab==='images');
+  document.getElementById('nb-option-images').classList.toggle('hidden',tab!=='images');
+  ['details','images'].forEach(k=>{const b=document.getElementById('nb-option-tab-'+k);b.setAttribute('aria-pressed',String(k===tab));b.classList.toggle('bg-blue-900',k===tab);b.classList.toggle('text-white',k===tab);});
+}
 function openReadyMadeDetail(rmId) {
   const rm = appState.readyMadeSets.find(x => x.id === rmId);
   if (!rm) return;
   const calc = calcReadyMadePrice(rm);
-  document.getElementById('rm-modal-title').textContent = rm.title;
   document.getElementById('rm-modal-desc').textContent = rm.desc;
   document.getElementById('rm-modal-base-code').textContent = rm.code || calc.base?.code || 'SET';
   document.getElementById('rm-modal-base-name').textContent = rm.title || '-';
   document.getElementById('rm-modal-base-size').textContent = calc.base?.sizeType || '';
-  const bp = document.getElementById('rm-modal-base-price');
-  bp.textContent = formatMoney(calc.baseSell) + ' บาท';
-  bp.classList.toggle('hidden', !SHOW_READYMADE_ITEM_PRICES);
   document.getElementById('rm-modal-opt-count').textContent = `${rm.options.length} รายการ`;
   document.getElementById('rm-modal-grand').textContent = formatMoney(calc.totalSell) + '.-';
-  const imgs = rm.images && rm.images.length ? rm.images : [calc.base?.images?.[0] || IMGS.set1];
+  const gallery = nbDetailImages(rm,calc.base);
+  const imgs = gallery.map(x=>x.src);
   rmGalleryN = imgs.length;
   const track = document.getElementById('rm-carousel-track');
-  track.innerHTML = imgs.map(img => `<div class="w-full shrink-0 snap-center h-full bg-slate-900"><img src="${img}" class="w-full h-full object-contain"></div>`).join('');
-  document.getElementById('rm-thumbs').innerHTML = imgs.map((img, i) => `<button type="button" onclick="rmGoTo(${i})" class="rm-thumb"><img src="${img}" class="w-full h-full object-cover"></button>`).join('');
+  track.innerHTML = imgs.map((img,i) => `<div class="relative w-full shrink-0 snap-center h-full bg-slate-900"><img data-nb-image loading="${i===0?'eager':'lazy'}" fetchpriority="${i===0?'high':'auto'}" decoding="async" src="${nbImageAttr(img,1280)}" class="w-full h-full object-contain" alt="${escHtml(gallery[i].label).replace(/"/g,'&quot;')}">${gallery[i].isOption?`<span class="absolute bottom-2 left-2 right-auto max-w-[90%] bg-slate-950/70 text-white text-xs px-2 py-1 rounded break-words">${escHtml(gallery[i].label)}</span>`:''}</div>`).join('');
+  document.getElementById('rm-thumbs').innerHTML = imgs.map((img, i) => `<button type="button" onclick="rmGoTo(${i})" class="rm-thumb"><img data-nb-image loading="lazy" decoding="async" src="${nbImageAttr(img,240)}" class="w-full h-full object-cover"></button>`).join('');
   document.getElementById('rm-prev').classList.toggle('hidden', imgs.length < 2);
   document.getElementById('rm-next').classList.toggle('hidden', imgs.length < 2);
   if (rmAutoSlideTimer) clearInterval(rmAutoSlideTimer);
   let slideIdx = 0;
   track.onscroll = () => { if (track.clientWidth > 0) { slideIdx = Math.round(track.scrollLeft / track.clientWidth); rmMarkThumb(slideIdx); } };
   track.ontouchstart = () => { if (rmAutoSlideTimer) clearInterval(rmAutoSlideTimer); };
-  rmAutoSlideTimer = setInterval(() => {
-    if (imgs.length <= 1) return;
-    slideIdx = (slideIdx + 1) % imgs.length;
-    track.scrollTo({ left: slideIdx * track.clientWidth, behavior: 'smooth' });
-  }, 4000);
+  rmAutoSlideTimer = null; // V5: manual gallery only
+
   document.getElementById('rm-modal-options-list').innerHTML = renderReadyMadeOptionGroups(rm, 'detail');
+  document.getElementById('nb-option-images').innerHTML=gallery.map((x,i)=>!x.isOption?'':`<button type="button" class="border rounded-lg overflow-hidden" onclick="rmGoTo(${i});document.getElementById('rm-carousel-track').scrollIntoView({block:'nearest'})"><img data-nb-image loading="lazy" src="${nbImageAttr(x.src,320)}" class="w-full h-24 object-contain"><span class="text-xs">${escHtml(x.label)}</span></button>`).join('')||'<p class="text-xs text-slate-500">ไม่มีภาพออปชั่น</p>';
+  nbDetailTab('details');
   document.getElementById('rm-btn-addcart').onclick = () => addReadyMadeToCart(rmId);
   document.getElementById('rm-btn-customize').onclick = () => customizeReadyMadeSet(rmId);
   document.getElementById('modal-readymade-detail').classList.remove('hidden');
   track.scrollLeft = 0;
+  nbSetNavigation(rm);
+  nbPrefetchSet(nbDetailList[nbDetailIndex+1],2,true);nbPrefetchSet(nbDetailList[nbDetailIndex-1],1,true);
   rmMarkThumb(0);
+  nbHistDetail=rmId;nbHistWrite();
 }
 
 function closeReadyMadeModal() {
   if (rmAutoSlideTimer) clearInterval(rmAutoSlideTimer);
   closeModal('modal-readymade-detail');
+  if(nbHistDetail){nbHistDetail=null;nbHistWrite();}
 }
 
 function rmIncludedMap(rm) {
@@ -2209,6 +2556,10 @@ function customizeReadyMadeSet(rmId) {
   switchBuilderStep(2);
 }
 
+let nbDesignPhotos=[],nbDesignIndex=0;
+function nbOpenDesigns(){if(!dataReady){showToast('กำลังโหลดข้อมูล');return;}nbDesignPhotos=appState.designs.flatMap(d=>(d.images||[]).filter(Boolean).map(src=>({src,title:d.title,desc:d.desc})));if(!nbDesignPhotos.length){showToast('ยังไม่มีตัวอย่างดีไซน์');return;}document.getElementById('nb-design-popup').classList.remove('hidden');document.getElementById('nb-design-thumbs').innerHTML=nbDesignPhotos.map((x,i)=>`<button type="button" onclick="nbDesignShow(${i})" class="shrink-0 rounded-lg border-2 overflow-hidden"><img loading="lazy" src="${nbImageAttr(x.src,240)}" class="w-16 h-14 object-cover" alt=""></button>`).join('');nbDesignShow(0);let x=0;const stage=document.getElementById('nb-design-stage');stage.ontouchstart=e=>{x=e.changedTouches[0].clientX;};stage.ontouchend=e=>{const dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>45)nbDesignStep(dx<0?1:-1);};}
+function nbDesignShow(i){nbDesignIndex=i;const a=nbDesignPhotos[i];if(!a)return;document.getElementById('nb-design-main').src=nbImageURL(a.src,1280);document.getElementById('nb-design-caption').textContent=`${i+1}/${nbDesignPhotos.length} · ${a.title||''} ${a.desc||''}`;Array.from(document.getElementById('nb-design-thumbs').children).forEach((b,k)=>{b.style.borderColor=k===i?'#f59e0b':'transparent';if(k===i)b.scrollIntoView({block:'nearest',inline:'nearest'});});}
+function nbDesignStep(d){nbDesignShow((nbDesignIndex+d+nbDesignPhotos.length)%nbDesignPhotos.length);}
 function openDesignAlbum(id) {
   const d = appState.designs.find(x => x.id === id);
   if (!d) return;
@@ -2398,7 +2749,7 @@ function renderMobileCart() {
     listEl.innerHTML = appState.cart.sets.map(s => {
       const t = calcSnapshotTotals(s);
       const sub = t.qty > 1 ? `${formatMoney(t.setUnit)} บาท × ${t.qty}` : `Set ${formatMoney(t.baseSell)} + Opt ${formatMoney(t.optSell)}`;
-      return `<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"><div class="p-3.5 flex gap-3 cursor-pointer" onclick="openCartSnapshotDetail('${s.uid}')"><img src="${(s.images && s.images[0]) || s.baseSetImage}" alt="${s.baseSetName}" class="w-24 h-24 rounded-xl object-cover border border-slate-200 shrink-0"><div class="flex-1 min-w-0"><div class="flex items-center justify-between gap-1"><span class="text-[10px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">${s.baseSetCode}</span><span class="text-[9px] text-slate-400"><i class="fa-solid fa-lock mr-0.5"></i>${s.snapshotDate}</span></div><h4 class="font-bold text-slate-900 text-sm leading-snug break-words mt-0.5">${s.customName}</h4><p class="text-[11px] text-slate-500 break-words">${s.baseSetSize}</p><div class="mt-1 space-y-0.5">${(s.options||[]).map(o => `<div class="text-[10px] text-slate-600">${escHtml(o.name)}: ${o.qty} ${escHtml(o.unit || 'รายการ')}${o.kind === 'bundle' ? frozenBundleLinesHtml(o, 1) : ''}</div>`).join('')}</div><div class="mt-2 pt-1.5 border-t border-slate-100 flex items-baseline justify-between text-xs"><span class="text-slate-500">${sub}</span><span class="font-bold text-slate-900 text-sm">${formatMoney(t.setGrand)} บาท</span></div></div></div><div class="px-3.5 py-2 border-t border-slate-100 flex items-center justify-between text-xs"><span class="font-semibold text-slate-700">จำนวน (หลัง)</span><div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl"><button type="button" onclick="changeSnapQty('${s.uid}', -1)" class="w-8 h-8 rounded-lg bg-white text-slate-800 font-bold shadow-sm active:scale-90">-</button><span class="w-8 text-center font-bold text-slate-900">${t.qty}</span><button type="button" onclick="changeSnapQty('${s.uid}', 1)" class="w-8 h-8 rounded-lg bg-slate-900 text-white font-bold shadow-sm active:scale-90">+</button></div></div><div class="bg-slate-50 px-3.5 py-2 border-t border-slate-100 flex items-center justify-between text-[11px]"><button onclick="openCartSnapshotDetail('${s.uid}')" class="font-semibold text-amber-700">ดูรายการย่อย</button><div class="flex items-center gap-2"><button onclick="duplicateSnapshotSet('${s.uid}')" class="px-2.5 py-1 rounded bg-white border border-slate-200 text-slate-700 font-medium">คัดลอก</button><button onclick="editSnapshotSet('${s.uid}')" class="px-2.5 py-1 rounded bg-slate-900 text-white font-medium">แก้ไข</button><button onclick="deleteSnapshotSet('${s.uid}')" class="px-2.5 py-1 rounded text-red-500"><i class="fa-solid fa-trash"></i></button></div></div></div>`;
+      return `<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"><div class="p-3.5 flex gap-3 cursor-pointer" onclick="openCartSnapshotDetail('${s.uid}')"><img loading="lazy" decoding="async" src="${(s.images && s.images[0]) || s.baseSetImage}" alt="${s.baseSetName}" class="w-24 h-24 rounded-xl object-cover border border-slate-200 shrink-0"><div class="flex-1 min-w-0"><div class="flex items-center justify-between gap-1"><span class="text-[10px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">${s.baseSetCode}</span><span class="text-[9px] text-slate-400"><i class="fa-solid fa-lock mr-0.5"></i>${s.snapshotDate}</span></div><h4 class="font-bold text-slate-900 text-sm leading-snug break-words mt-0.5">${s.customName}</h4><p class="text-[11px] text-slate-500 break-words">${s.baseSetSize}</p><div class="mt-1 space-y-0.5">${(s.options||[]).map(o => `<div class="text-[10px] text-slate-600">${escHtml(o.name)}: ${o.qty} ${escHtml(o.unit || 'รายการ')}${o.kind === 'bundle' ? frozenBundleLinesHtml(o, 1) : ''}</div>`).join('')}</div><div class="mt-2 pt-1.5 border-t border-slate-100 flex items-baseline justify-between text-xs"><span class="text-slate-500">${sub}</span><span class="font-bold text-slate-900 text-sm">${formatMoney(t.setGrand)} บาท</span></div></div></div><div class="px-3.5 py-2 border-t border-slate-100 flex items-center justify-between text-xs"><span class="font-semibold text-slate-700">จำนวน (หลัง)</span><div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl"><button type="button" onclick="changeSnapQty('${s.uid}', -1)" class="w-8 h-8 rounded-lg bg-white text-slate-800 font-bold shadow-sm active:scale-90">-</button><span class="w-8 text-center font-bold text-slate-900">${t.qty}</span><button type="button" onclick="changeSnapQty('${s.uid}', 1)" class="w-8 h-8 rounded-lg bg-slate-900 text-white font-bold shadow-sm active:scale-90">+</button></div></div><div class="bg-slate-50 px-3.5 py-2 border-t border-slate-100 flex items-center justify-between text-[11px]"><button onclick="openCartSnapshotDetail('${s.uid}')" class="font-semibold text-amber-700">ดูรายการย่อย</button><div class="flex items-center gap-2"><button onclick="duplicateSnapshotSet('${s.uid}')" class="px-2.5 py-1 rounded bg-white border border-slate-200 text-slate-700 font-medium">คัดลอก</button><button onclick="editSnapshotSet('${s.uid}')" class="px-2.5 py-1 rounded bg-slate-900 text-white font-medium">แก้ไข</button><button onclick="deleteSnapshotSet('${s.uid}')" class="px-2.5 py-1 rounded text-red-500"><i class="fa-solid fa-trash"></i></button></div></div></div>`;
     }).join('');
   }
   populateCustomerProvinceSelect('cart-prov-select', appState.cart.shippingProvince);
@@ -2488,8 +2839,8 @@ function openCartSnapshotDetail(uid) {
   document.getElementById('snap-modal-title').textContent = s.customName;
   csGalleryN = imgs.length;
   const track = document.getElementById('cs-track');
-  track.innerHTML = imgs.map(img => `<div class="w-full shrink-0 snap-center h-full bg-slate-900"><img src="${img}" class="w-full h-full object-contain"></div>`).join('');
-  document.getElementById('cs-thumbs').innerHTML = imgs.map((img, i) => `<button type="button" onclick="csGoTo(${i})" class="cs-thumb"><img src="${img}" class="w-full h-full object-cover"></button>`).join('');
+  track.innerHTML = imgs.map(img => `<div class="w-full shrink-0 snap-center h-full bg-slate-900"><img loading="lazy" decoding="async" src="${img}" class="w-full h-full object-contain"></div>`).join('');
+  document.getElementById('cs-thumbs').innerHTML = imgs.map((img, i) => `<button type="button" onclick="csGoTo(${i})" class="cs-thumb"><img loading="lazy" decoding="async" src="${img}" class="w-full h-full object-cover"></button>`).join('');
   document.getElementById('cs-prev').classList.toggle('hidden', imgs.length < 2);
   document.getElementById('cs-next').classList.toggle('hidden', imgs.length < 2);
   if (csTimer) clearInterval(csTimer);
@@ -2508,7 +2859,7 @@ function openCartSnapshotDetail(uid) {
   const disc = t.discount ? `<div class="flex justify-between text-red-600 font-semibold bg-red-50 p-2.5 rounded-xl"><span>ส่วนลดโปรโมชั่น</span><span>-${formatMoney(t.discount)} บาท</span></div>` : '';
   const ref = t.refund ? `<div class="bg-orange-50 text-orange-700 p-2.5 rounded-xl space-y-1"><div class="flex justify-between font-semibold"><span>หักคืนออปชั่นที่ไม่เอา (รีฟัน)</span><span>-${formatMoney(t.refund)} บาท</span></div>${(s.refunds || []).map(r => `<div class="text-[11px] flex justify-between"><span>${escHtml(r.name)} × ${r.qty}</span><span>-${formatMoney(r.amount)} บาท</span></div>`).join('')}</div>` : '';
   const qtyRow = t.qty > 1 ? `<div class="flex justify-between bg-white p-2.5 rounded-xl border border-slate-200"><span class="font-semibold text-slate-700">ราคาต่อหลัง × จำนวน</span><strong>${formatMoney(t.setUnit)} บาท × ${t.qty} หลัง</strong></div>` : '';
-  document.getElementById('snap-modal-body').innerHTML = `${s.desc ? `<p class="text-sm text-slate-600 font-sarabun whitespace-pre-line leading-relaxed">${escHtml(s.desc)}</p>` : ''}<div class="bg-white p-3 rounded-xl border border-slate-200 flex items-center gap-3"><img src="${s.baseSetImage || imgs[0]}" class="w-16 h-16 rounded-xl object-cover border border-slate-200 shrink-0"><div class="min-w-0 flex-1"><span class="text-[10px] text-slate-400 block">รายละเอียด Set ตู้ • ${escHtml(s.baseSetCode)}</span><strong class="text-slate-900 text-sm">${escHtml(s.baseSetName)}</strong><span class="block text-[11px] text-slate-500">${escHtml(s.baseSetSize)}</span></div><strong class="text-slate-900 text-sm shrink-0">${formatMoney(t.baseSell)} บาท</strong></div><div><div class="font-bold text-slate-700 mb-2">วัสดุอุปกรณ์เพิ่มเติม (${s.options.length} รายการ)</div><div class="space-y-2">${optsHtml}</div></div>${adj}${disc}${ref}${qtyRow}<div class="bg-amber-50 p-4 rounded-xl border border-amber-200 flex justify-between items-center"><span class="font-bold text-slate-900">ราคารวมสุทธิรายการนี้${t.qty > 1 ? ' (' + t.qty + ' หลัง)' : ''}</span><span class="font-bold text-lg text-amber-700">${formatMoney(t.setGrand)} บาท</span></div>`;
+  document.getElementById('snap-modal-body').innerHTML = `${s.desc ? `<p class="text-sm text-slate-600 font-sarabun whitespace-pre-line leading-relaxed">${escHtml(s.desc)}</p>` : ''}<div class="bg-white p-3 rounded-xl border border-slate-200 flex items-center gap-3"><img loading="lazy" decoding="async" src="${s.baseSetImage || imgs[0]}" class="w-16 h-16 rounded-xl object-cover border border-slate-200 shrink-0"><div class="min-w-0 flex-1"><span class="text-[10px] text-slate-400 block">รายละเอียด Set ตู้ • ${escHtml(s.baseSetCode)}</span><strong class="text-slate-900 text-sm">${escHtml(s.baseSetName)}</strong><span class="block text-[11px] text-slate-500">${escHtml(s.baseSetSize)}</span></div><strong class="text-slate-900 text-sm shrink-0">${formatMoney(t.baseSell)} บาท</strong></div><div><div class="font-bold text-slate-700 mb-2">วัสดุอุปกรณ์เพิ่มเติม (${s.options.length} รายการ)</div><div class="space-y-2">${optsHtml}</div></div>${adj}${disc}${ref}${qtyRow}<div class="bg-amber-50 p-4 rounded-xl border border-amber-200 flex justify-between items-center"><span class="font-bold text-slate-900">ราคารวมสุทธิรายการนี้${t.qty > 1 ? ' (' + t.qty + ' หลัง)' : ''}</span><span class="font-bold text-lg text-amber-700">${formatMoney(t.setGrand)} บาท</span></div>`;
   document.getElementById('modal-cart-set-detail').classList.remove('hidden');
   track.scrollLeft = 0;
   csMarkThumb(0);
@@ -2657,27 +3008,30 @@ function builderOptionCard(o, qty) {
   const ctrl = (o.allowQty || qty > 1)
     ? `<div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl"><button type="button" onclick="adjustBuilderOption('${o.id}', -1)" class="w-8 h-8 rounded-lg bg-white text-slate-800 font-bold shadow-sm active:scale-90 transition">-</button><span class="w-7 text-center font-bold text-xs text-slate-900">${qty}</span><button type="button" onclick="adjustBuilderOption('${o.id}', 1)" class="w-8 h-8 rounded-lg bg-slate-900 text-white font-bold shadow-sm active:scale-90 transition">+</button></div>`
     : `<button type="button" onclick="adjustBuilderOption('${o.id}', -1)" class="px-3 py-2 rounded-xl bg-red-50 text-red-600 text-[11px] font-bold active:scale-95"><i class="fa-solid fa-trash mr-1"></i>เอาออก</button>`;
-  return `<div class="bg-white rounded-2xl border border-amber-500 ring-2 ring-amber-500/15 p-3.5 shadow-sm space-y-2.5"><div class="flex gap-3"><img src="${o.images?.[0] || IMGS.floor}" class="w-20 h-20 rounded-xl object-cover border border-slate-200 shrink-0"><div class="flex-1 min-w-0"><div class="flex items-start justify-between gap-2"><div class="flex items-center gap-1.5 flex-wrap"><span class="text-[10px] font-bold px-2 py-0.5 rounded ${badgeCls}">${o.grade}</span><span class="text-[10px] text-slate-400 font-mono">${o.code}</span></div><button type="button" onclick="openBuilderPicker('replace','${o.id}')" class="shrink-0 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 text-[11px] font-bold active:scale-95"><i class="fa-solid fa-repeat mr-1"></i>เปลี่ยน</button></div><h4 class="font-bold text-slate-900 text-xs sm:text-sm mt-1 leading-snug">${o.name}</h4><div class="text-[11px] text-slate-600">${qty} ${escHtml(o.unit || 'รายการ')}</div>${bundleLinesHtml(o, qty)}${breakdown}${refundNote}</div></div><div class="border-t border-slate-100 pt-2 flex items-center justify-between gap-2"><div><span class="text-[10px] text-slate-400 block">ราคาขายสุทธิ/หน่วย</span><span class="font-bold text-amber-600 text-sm">${formatMoney(p.totalSell)} บาท</span></div>${ctrl}</div></div>`;
+  return `<div class="bg-white rounded-2xl border border-amber-500 ring-2 ring-amber-500/15 p-3.5 shadow-sm space-y-2.5"><div class="flex gap-3"><img loading="lazy" decoding="async" src="${o.images?.[0] || IMGS.floor}" class="w-20 h-20 rounded-xl object-cover border border-slate-200 shrink-0"><div class="flex-1 min-w-0"><div class="flex items-start justify-between gap-2"><div class="flex items-center gap-1.5 flex-wrap"><span class="text-[10px] font-bold px-2 py-0.5 rounded ${badgeCls}">${o.grade}</span><span class="text-[10px] text-slate-400 font-mono">${o.code}</span></div><button type="button" onclick="openBuilderPicker('replace','${o.id}')" class="shrink-0 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 text-[11px] font-bold active:scale-95"><i class="fa-solid fa-repeat mr-1"></i>เปลี่ยน</button></div><h4 class="font-bold text-slate-900 text-xs sm:text-sm mt-1 leading-snug">${o.name}</h4><div class="text-[11px] text-slate-600">${qty} ${escHtml(o.unit || 'รายการ')}</div>${bundleLinesHtml(o, qty)}${breakdown}${refundNote}</div></div><div class="border-t border-slate-100 pt-2 flex items-center justify-between gap-2"><div><span class="text-[10px] text-slate-400 block">ราคาขายสุทธิ/หน่วย</span><span class="font-bold text-amber-600 text-sm">${formatMoney(p.totalSell)} บาท</span></div>${ctrl}</div></div>`;
 }
 
 function renderBuilderSets() {
   const body = document.getElementById('builder-body');
   if (!body) return;
+  const countLabel=document.getElementById("nb-builder-option-count");
+  if(countLabel)countLabel.textContent="อุปกรณ์ตกแต่ง (0 รายการ)";
   if (!appState.baseSets.some(s => s.active)) {
     body.innerHTML = '<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-400 border border-slate-200">ยังไม่มี Set ตู้ในระบบ</div>';
     return;
   }
   const setObj = appState.baseSets.find(s => s.id === builderState.baseSetId);
-  const baseHtml = (setObj && builderState.showBase) ? `<div class="bg-white rounded-2xl border-2 border-amber-500 overflow-hidden shadow-sm"><img src="${setObj.images?.[0] || IMGS.set1}" alt="${setObj.name}" class="w-full h-44 object-cover"><div class="p-3.5 flex items-start justify-between gap-2"><div class="min-w-0"><span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded">${setObj.code}</span><h3 class="font-bold text-slate-900 text-base mt-1">${setObj.name}</h3><p class="text-xs text-slate-500">${setObj.sizeType}</p></div><div class="text-right shrink-0"><span class="text-[10px] text-slate-400 block">ราคาขายสุทธิ</span><span class="font-bold text-lg text-slate-900">${formatMoney(calcSetPricing(setObj).sellPrice)} บาท</span></div></div><div class="px-3.5 pb-3.5"><button type="button" onclick="openBuilderPicker('set')" class="w-full py-2.5 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold active:scale-[0.98]"><i class="fa-solid fa-repeat mr-1"></i>เปลี่ยนโครงสร้างหลัก</button></div></div>` : '';
+  const baseHtml = (setObj && builderState.showBase) ? `<div class="bg-white rounded-2xl border-2 border-amber-500 overflow-hidden shadow-sm"><img loading="lazy" decoding="async" src="${setObj.images?.[0] || IMGS.set1}" alt="${setObj.name}" class="w-full h-44 object-cover"><div class="p-3.5 flex items-start justify-between gap-2"><div class="min-w-0"><span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded">${setObj.code}</span><h3 class="font-bold text-slate-900 text-base mt-1">${setObj.name}</h3><p class="text-xs text-slate-500">${setObj.sizeType}</p></div><div class="text-right shrink-0"><span class="text-[10px] text-slate-400 block">ราคาขายสุทธิ</span><span class="font-bold text-lg text-slate-900">${formatMoney(calcSetPricing(setObj).sellPrice)} บาท</span></div></div><div class="px-3.5 pb-3.5"><button type="button" onclick="openBuilderPicker('set')" class="w-full py-2.5 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold active:scale-[0.98]"><i class="fa-solid fa-repeat mr-1"></i>เปลี่ยนโครงสร้างหลัก</button></div></div>` : '';
   const entries = Object.entries(builderState.selectedOptions)
     .map(([id, qty]) => ({ o: appState.options.find(x => x.id === id), qty }))
     .filter(x => x.o && x.qty > 0);
+  if(countLabel)countLabel.textContent=`อุปกรณ์ตกแต่ง (${entries.length} รายการ)`;
   const grouped = {};
   entries.forEach(x => { (grouped[x.o.category] = grouped[x.o.category] || []).push(x); });
   const optHtml = entries.length === 0
     ? '<div class="bg-white rounded-2xl p-5 text-center text-xs text-slate-400 border border-dashed border-slate-300">ยังไม่ได้เลือกอุปกรณ์ตกแต่ง</div>'
     : Object.entries(grouped).map(([cat, items]) => `<div class="space-y-3"><div class="font-bold text-slate-800 text-xs sm:text-sm flex items-center gap-1.5"><span class="w-1.5 h-4 bg-amber-500 rounded-full"></span><span>${cat}</span></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">${items.map(x => builderOptionCard(x.o, x.qty)).join('')}</div></div>`).join('');
-  body.innerHTML = `${baseHtml ? `<div class="space-y-2"><div class="font-bold text-slate-800 text-sm">โครงสร้างหลัก</div>${baseHtml}</div>` : ''}<div class="space-y-3"><div class="font-bold text-slate-800 text-sm">อุปกรณ์ตกแต่ง (${entries.length} รายการ)</div>${optHtml}<button type="button" onclick="openBuilderPicker('add')" class="w-full py-3.5 rounded-2xl border-2 border-dashed border-amber-400 bg-amber-50 text-amber-700 font-bold text-sm active:scale-[0.99]"><i class="fa-solid fa-plus mr-1.5"></i>เพิ่มอุปกรณ์ตกแต่ง</button></div>`;
+  body.innerHTML = `${baseHtml ? `<div class="space-y-2"><div class="font-bold text-slate-800 text-sm">โครงสร้างหลัก</div>${baseHtml}</div>` : ''}<div class="space-y-3">${optHtml}</div>`;
 }
 
 function openBuilderPicker(mode, replaceId) {
@@ -2703,7 +3057,7 @@ function renderBuilderPicker() {
   if (pickerState.mode === 'set') {
     list.innerHTML = appState.baseSets.filter(s => s.active).map(s => {
       const sel = builderState.baseSetId === s.id;
-      return `<div onclick="chooseBuilderBaseSet('${s.id}')" class="flex gap-3 bg-white rounded-2xl border-2 ${sel ? 'border-amber-500' : 'border-slate-200'} p-3 cursor-pointer active:scale-[0.99]"><img src="${s.images?.[0] || IMGS.set1}" class="w-24 h-20 rounded-xl object-cover shrink-0"><div class="flex-1 min-w-0"><span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded">${s.code}</span>${sel ? '<span class="ml-1 text-[10px] font-bold text-amber-600">ใช้อยู่</span>' : ''}<h4 class="font-bold text-slate-900 text-sm mt-1">${s.name}</h4><p class="text-[11px] text-slate-500">${s.sizeType}</p></div><div class="font-bold text-slate-900 text-sm shrink-0 self-center">${formatMoney(calcSetPricing(s).sellPrice)} บาท</div></div>`;
+      return `<div onclick="chooseBuilderBaseSet('${s.id}')" class="flex gap-3 bg-white rounded-2xl border-2 ${sel ? 'border-amber-500' : 'border-slate-200'} p-3 cursor-pointer active:scale-[0.99]"><img loading="lazy" decoding="async" src="${s.images?.[0] || IMGS.set1}" class="w-24 h-20 rounded-xl object-cover shrink-0"><div class="flex-1 min-w-0"><span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded">${s.code}</span>${sel ? '<span class="ml-1 text-[10px] font-bold text-amber-600">ใช้อยู่</span>' : ''}<h4 class="font-bold text-slate-900 text-sm mt-1">${s.name}</h4><p class="text-[11px] text-slate-500">${s.sizeType}</p></div><div class="font-bold text-slate-900 text-sm shrink-0 self-center">${formatMoney(calcSetPricing(s).sellPrice)} บาท</div></div>`;
     }).join('');
     return;
   }
@@ -2730,7 +3084,7 @@ function renderBuilderPicker() {
       : isCurrent ? '<span class="px-3 py-2 rounded-xl bg-slate-100 text-slate-500 text-[11px] font-bold">ใช้อยู่</span>'
       : already ? '<span class="px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 text-[11px] font-bold">เลือกแล้ว</span>'
       : `<button type="button" onclick="pickBuilderOption('${o.id}')" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-[11px] font-bold active:scale-95">${pickerState.mode === 'replace' ? 'เลือกอันนี้' : '+ เพิ่ม'}</button>`;
-    return `<div class="bg-white rounded-2xl border ${qty > 0 ? 'border-amber-500' : 'border-slate-200'} p-3 flex gap-3"><img src="${o.images?.[0] || IMGS.floor}" class="w-20 h-20 rounded-xl object-cover border border-slate-200 shrink-0"><div class="flex-1 min-w-0 flex flex-col justify-between"><div><div class="flex items-center gap-1.5 flex-wrap"><span class="text-[10px] font-bold px-2 py-0.5 rounded ${badgeCls}">${o.grade}</span><span class="text-[10px] text-slate-400">${o.category}</span>${qty > 0 && pickerState.mode === 'add' ? `<span class="text-[10px] font-bold text-amber-600">เลือกแล้ว × ${qty}</span>` : ''}</div><h4 class="font-bold text-slate-900 text-xs sm:text-sm mt-1 leading-snug">${o.name}</h4><div class="text-[10px] text-slate-600">${escHtml(o.unit || 'รายการ')}</div>${bundleLinesHtml(o, 1)}</div><div class="flex items-center justify-between mt-1.5"><div><span class="text-[10px] text-slate-400 block">ราคาขายสุทธิ/หน่วย</span><span class="font-bold text-amber-600 text-sm">${formatMoney(p.totalSell)} บาท</span></div>${btn}</div></div></div>`;
+    return `<div class="bg-white rounded-2xl border ${qty > 0 ? 'border-amber-500' : 'border-slate-200'} p-3 flex gap-3"><img loading="lazy" decoding="async" src="${o.images?.[0] || IMGS.floor}" class="w-20 h-20 rounded-xl object-cover border border-slate-200 shrink-0"><div class="flex-1 min-w-0 flex flex-col justify-between"><div><div class="flex items-center gap-1.5 flex-wrap"><span class="text-[10px] font-bold px-2 py-0.5 rounded ${badgeCls}">${o.grade}</span><span class="text-[10px] text-slate-400">${o.category}</span>${qty > 0 && pickerState.mode === 'add' ? `<span class="text-[10px] font-bold text-amber-600">เลือกแล้ว × ${qty}</span>` : ''}</div><h4 class="font-bold text-slate-900 text-xs sm:text-sm mt-1 leading-snug">${o.name}</h4><div class="text-[10px] text-slate-600">${escHtml(o.unit || 'รายการ')}</div>${bundleLinesHtml(o, 1)}</div><div class="flex items-center justify-between mt-1.5"><div><span class="text-[10px] text-slate-400 block">ราคาขายสุทธิ/หน่วย</span><span class="font-bold text-amber-600 text-sm">${formatMoney(p.totalSell)} บาท</span></div>${btn}</div></div></div>`;
   }).join('');
 }
 
@@ -2894,14 +3248,14 @@ function renderMobileCompanyInfo() {
   document.getElementById('mob-comp-tax').textContent = c.taxId || '-';
   document.getElementById('mob-comp-addr').textContent = c.address || '-';
   document.getElementById('mob-comp-map-btn').href = c.mapUrl || '#';
-  document.getElementById('mob-comp-phones').innerHTML = (c.phones || []).map(p => `<a href="tel:${p.number}" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs"><span class="text-slate-600">${p.label}</span><span class="font-bold text-slate-900"><i class="fa-solid fa-phone text-emerald-600 mr-1"></i>${p.number}</span></a>`).join('');
+  document.getElementById('mob-comp-phones').innerHTML = (c.phones || []).map(p => `<a href="tel:${String(p.number).replace(/[^0-9+]/g,'')}" target="_top" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs"><span class="text-slate-600">${p.label}</span><span class="font-bold text-slate-900"><i class="fa-solid fa-phone text-emerald-600 mr-1"></i>${p.number}</span></a>`).join('');
   document.getElementById('mob-comp-lines').innerHTML = (c.lineIds || []).map(l => `<span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold"><i class="fa-brands fa-line text-emerald-600 mr-1"></i>${l}</span>`).join('');
   const accActions = document.getElementById('mob-account-actions');
   if (appState.currentCustomer) accActions.classList.remove('hidden');
   else accActions.classList.add('hidden');
 }
 
-const ADMIN_PAGE_TITLES = { dashboard: 'Dashboard', customers: 'ลูกค้าและรายการออกแบบ', sets: 'แคตตาล็อก Set', options: 'แคตตาล็อก Option', shipping: 'ตารางค่าขนส่งจังหวัด', showcase: 'ชุด Set สำเร็จรูป & แบบบ้าน', settings: 'ผลงาน & ข้อมูลบริษัท/โลโก้' };
+const ADMIN_PAGE_TITLES = { houseTypes: 'ตั้งค่าประเภทบ้าน', dashboard: 'Dashboard', customers: 'ลูกค้าและรายการออกแบบ', sets: 'แคตตาล็อก Set', options: 'แคตตาล็อก Option', shipping: 'ตารางค่าขนส่งจังหวัด', showcase: 'ชุด Set สำเร็จรูป & แบบบ้าน', settings: 'ผลงาน & ข้อมูลบริษัท/โลโก้' };
 
 function toggleAdminMenu(open) {
   document.getElementById('admin-menu-overlay').classList.toggle('hidden', !open);
@@ -2920,7 +3274,7 @@ function navigateAdmin(page) {
       ? 'anav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-amber-500 text-slate-950 whitespace-nowrap'
       : 'anav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium hover:bg-slate-800 text-slate-300 whitespace-nowrap';
   });
-  ['dashboard', 'customers', 'sets', 'options', 'shipping', 'showcase', 'settings'].forEach(p => {
+  ['dashboard', 'customers', 'sets', 'options', 'shipping', 'showcase', 'settings', 'houseTypes'].forEach(p => {
     const v = document.getElementById(`aview-${p}`);
     if (v) v.classList.add('hidden');
   });
@@ -2932,8 +3286,18 @@ function navigateAdmin(page) {
   if (page === 'shipping') renderAdminShippingTable();
   if (page === 'showcase') renderAdminShowcase();
   if (page === 'settings') renderAdminSettings();
+  if (page === 'houseTypes') nbLoadHouseTypes();
 }
 
+
+var nbManagedTypes = [], nbHTBusy = false;
+var nbHTUploading = false;
+function nbHTStatus(s){document.getElementById('nb-ht-status').textContent=s;}
+function nbHTCall(fn,args,done){if(nbHTBusy||nbHTUploading)return;nbHTBusy=true;nbHTStatus('กำลังดำเนินการ…');gsCall(fn,args,function(r){nbHTBusy=false;nbHTStatus('');done(r);},function(e){nbHTBusy=false;nbHTStatus('ไม่สำเร็จ: '+(e&& (e.error||e.message)||'กรุณาลองใหม่'));});}
+function nbLoadHouseTypes(){nbHTCall('listHouseTypes',[],function(r){nbManagedTypes=r.categories||[];nbDrawHouseTypes();});}
+function nbHTButton(label,fn){var b=document.createElement('button');b.type='button';b.className='border rounded-lg px-3 py-2 mr-2';b.textContent=label;b.onclick=fn;return b;}
+function nbDrawHouseTypes(){var list=document.getElementById('nb-ht-list');list.replaceChildren();nbManagedTypes.forEach(function(c){var row=document.createElement('div');row.className='bg-white border rounded-xl p-4';var t=document.createElement('div');t.textContent=(c.label||c.type)+' | '+c.type+' | '+(c.count||0)+' SET'+(c.hidden?' | ซ่อน':'');if(c.image){var pic=document.createElement('img');pic.src=nbImageURL(c.image,480);pic.className='w-32 h-20 object-cover rounded-lg';pic.loading='lazy';row.append(pic);}row.append(t,nbHTButton('แก้ไข',function(){nbEditHouseType(c);}));row.append(nbHTButton(c.hidden?'แสดง':'ซ่อน',function(){nbHTCall('changeHouseType',[c.type,'toggle'],function(r){nbManagedTypes=r.categories;nbDrawHouseTypes();});}),nbHTButton('ลบ',function(){if(confirm('ลบประเภทจากหน้าแรกเท่านั้น? SET เดิมจะไม่ถูกลบ'))nbHTCall('changeHouseType',[c.type,'delete'],function(r){nbManagedTypes=r.categories;nbDrawHouseTypes();});})); list.append(row);});}
+function nbEditHouseType(c){if(nbHTBusy)return;var box=document.getElementById('nb-ht-form');box.replaceChildren();var form=document.createElement('form');form.className='bg-white border rounded-xl p-4 space-y-3';var fields={};['type','label','desc'].forEach(function(k,i){var label=document.createElement('label');label.className='block';label.textContent=['รหัสประเภท (ตรงกับ SET)','ชื่อแสดง','คำอธิบาย'][i];var input=document.createElement('input');input.className='block w-full border rounded-lg p-2';input.value=c&&c[k]||'';input.required=k!=='desc';input.readOnly=k==='type'&&!!c;fields[k]=input;label.append(input);form.append(label);});var image=document.createElement('input');image.type='url';image.placeholder='URL ภาพปก';image.className='block w-full border rounded-lg p-2';image.value=c&&c.image||'';var preview=document.createElement('img');preview.className='w-40 h-24 object-cover rounded-lg';function updatePreview(){preview.hidden=!image.value;if(image.value)preview.src=nbImageURL(image.value,480);}image.onchange=updatePreview;updatePreview();var file=document.createElement('input');file.type='file';file.accept='image/*';form.append(image,preview,file);var save=document.createElement('button');save.type='submit';save.className='bg-amber-500 rounded-lg px-4 py-2';file.onchange=function(){if(!file.files[0]||nbHTUploading||nbHTBusy)return;nbHTUploading=true;save.disabled=true;nbHTStatus('กำลังอัปโหลดภาพ…');uploadFileToDrive(file.files[0],960,'image/webp',function(url){nbHTUploading=false;save.disabled=false;image.value=url;updatePreview();nbHTStatus('อัปโหลดแล้ว กรุณากดบันทึก');},function(){nbHTUploading=false;save.disabled=false;nbHTStatus('อัปโหลดไม่สำเร็จ');});};save.textContent='บันทึก';form.append(save,nbHTButton('ยกเลิก',function(){box.replaceChildren();}));form.onsubmit=function(e){e.preventDefault();if(nbHTUploading)return;nbHTCall('saveHouseType',[{type:fields.type.value.trim(),label:fields.label.value.trim(),desc:fields.desc.value.trim(),image:image.value.trim()},!!c],function(r){box.replaceChildren();nbManagedTypes=r.categories||[];nbDrawHouseTypes();nbHTStatus('บันทึกแล้ว');});};box.append(form);}
 function adminEmpty(text) {
   return `<div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-6 text-center text-xs text-slate-400">${text}</div>`;
 }
@@ -3031,7 +3395,7 @@ function renderAdminSetsTable() {
     const c = s.costs || {};
     const p = calcSetPricing(s);
     const utils = (c.power || 0) + (c.water || 0) + (c.depreciation || 0);
-    return `<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col"><div class="flex gap-3 p-3.5"><img src="${s.images?.[0] || IMGS.set1}" class="w-20 h-20 rounded-xl object-cover border border-slate-200 shrink-0"><div class="min-w-0 flex-1"><div class="flex items-center justify-between gap-2"><span class="font-mono text-[11px] font-bold text-slate-500">${escHtml(s.code)}</span>${adminBadge(s.active)}</div><h3 class="font-bold text-slate-900 text-sm leading-snug mt-0.5 break-words">${escHtml(s.name)}</h3><p class="text-[11px] text-slate-500 break-words">${escHtml(s.sizeType)}</p></div></div><div class="px-3.5 pb-3 grid grid-cols-2 gap-x-4 gap-y-1 text-[11px]">${adminRow('วัสดุ', formatMoney(c.material))}${adminRow('ติดตั้ง', formatMoney(c.install))}${adminRow('ไฟฟ้า', formatMoney(c.electric))}${adminRow('เก็บงาน', formatMoney(c.finishing))}${adminRow('โสหุ้ย', formatMoney(c.overhead))}${adminRow('ไฟ/น้ำ/เสื่อม', formatMoney(utils))}</div><div class="mx-3.5 mb-3 rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-xs space-y-1">${adminRow('ต้นทุนรวม', formatMoney(p.totalCost) + ' บาท')}${adminRow('กำไร', '+' + formatMoney(p.profit) + ' บาท', 'text-emerald-700')}<div class="flex justify-between items-center bg-amber-50 border border-amber-200 rounded-lg px-2 py-1.5"><span class="font-semibold text-amber-900">ราคาขายสุทธิ</span><strong class="text-amber-900 text-sm">${formatMoney(p.sellPrice)} บาท</strong></div></div><div class="grid grid-cols-3 gap-2 p-3.5 pt-0 mt-auto"><button type="button" onclick="openAdminSetModal('${s.id}')" class="py-2 rounded-xl bg-slate-900 text-white text-xs font-bold active:scale-[0.98]">แก้ไข</button><button type="button" onclick="duplicateAdminSet('${s.id}')" class="py-2 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold active:scale-[0.98]">คัดลอก</button><button type="button" onclick="adminDelete('baseSets','${s.id}')" class="py-2 rounded-xl bg-red-50 text-red-600 text-xs font-bold active:scale-[0.98]">ลบ</button></div></div>`;
+    return `<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col"><div class="flex gap-3 p-3.5"><img loading="lazy" decoding="async" src="${s.images?.[0] || IMGS.set1}" class="w-20 h-20 rounded-xl object-cover border border-slate-200 shrink-0"><div class="min-w-0 flex-1"><div class="flex items-center justify-between gap-2"><span class="font-mono text-[11px] font-bold text-slate-500">${escHtml(s.code)}</span>${adminBadge(s.active)}</div><h3 class="font-bold text-slate-900 text-sm leading-snug mt-0.5 break-words">${escHtml(s.name)}</h3><p class="text-[11px] text-slate-500 break-words">${escHtml(s.sizeType)}</p></div></div><div class="px-3.5 pb-3 grid grid-cols-2 gap-x-4 gap-y-1 text-[11px]">${adminRow('วัสดุ', formatMoney(c.material))}${adminRow('ติดตั้ง', formatMoney(c.install))}${adminRow('ไฟฟ้า', formatMoney(c.electric))}${adminRow('เก็บงาน', formatMoney(c.finishing))}${adminRow('โสหุ้ย', formatMoney(c.overhead))}${adminRow('ไฟ/น้ำ/เสื่อม', formatMoney(utils))}</div><div class="mx-3.5 mb-3 rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-xs space-y-1">${adminRow('ต้นทุนรวม', formatMoney(p.totalCost) + ' บาท')}${adminRow('กำไร', '+' + formatMoney(p.profit) + ' บาท', 'text-emerald-700')}<div class="flex justify-between items-center bg-amber-50 border border-amber-200 rounded-lg px-2 py-1.5"><span class="font-semibold text-amber-900">ราคาขายสุทธิ</span><strong class="text-amber-900 text-sm">${formatMoney(p.sellPrice)} บาท</strong></div></div><div class="grid grid-cols-3 gap-2 p-3.5 pt-0 mt-auto"><button type="button" onclick="openAdminSetModal('${s.id}')" class="py-2 rounded-xl bg-slate-900 text-white text-xs font-bold active:scale-[0.98]">แก้ไข</button><button type="button" onclick="duplicateAdminSet('${s.id}')" class="py-2 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold active:scale-[0.98]">คัดลอก</button><button type="button" onclick="adminDelete('baseSets','${s.id}')" class="py-2 rounded-xl bg-red-50 text-red-600 text-xs font-bold active:scale-[0.98]">ลบ</button></div></div>`;
   }).join('');
 }
 
@@ -3061,7 +3425,7 @@ function openAdminSetModal(setId = null) {
   document.getElementById('f-set-code').value = s ? s.code : `SET-00${appState.baseSets.length + 1}`;
   document.getElementById('f-set-name').value = s ? s.name : '';
   document.getElementById('f-set-size').value = s ? s.sizeType : '';
-  document.getElementById('f-set-type').innerHTML = RM_TYPES.map(t => `<option value="${t}">${t}</option>`).join('');
+  document.getElementById('f-set-type').innerHTML = nbTypes().map(t => `<option value="${t}">${t}</option>`).join('');
   document.getElementById('f-set-type').value = (s && s.type) || RM_TYPES[0];
   const c = s ? (s.costs || {}) : { material: 0, install: 0, electric: 0, finishing: 0, overhead: 0, power: 0, water: 0, depreciation: 0 };
   document.getElementById('c-set-mat').value = c.material || 0;
@@ -3134,7 +3498,7 @@ function renderAdminOptionsTable() {
   if (!appState.options.length) { box.innerHTML = adminEmpty('ยังไม่มี Option กด "+ เพิ่ม Option ใหม่" เพื่อเริ่มต้น'); return; }
   box.innerHTML = appState.options.map(o => {
     const p = calcOptionPricing(o);
-    return `<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col"><div class="flex gap-3 p-3.5"><img src="${o.images?.[0] || IMGS.floor}" class="w-20 h-20 rounded-xl object-cover border border-slate-200 shrink-0"><div class="min-w-0 flex-1"><div class="flex items-center justify-between gap-2"><span class="font-mono text-[11px] font-bold text-slate-500">${escHtml(o.code)}</span>${adminBadge(o.active)}</div><h3 class="font-bold text-slate-900 text-sm leading-snug mt-0.5 break-words">${escHtml(o.name)}</h3><div class="text-[11px] text-slate-600">${o.kind === 'bundle' ? 'ชุด Option' : 'หน่วย: ' + escHtml(o.unit || 'รายการ')}</div>${o.kind === 'bundle' ? bundleLinesHtml(o, 1) : ''}<div class="flex items-center gap-1.5 mt-1 flex-wrap"><span class="text-[11px] text-slate-500">${escHtml(o.category)}</span><span class="px-2 py-0.5 rounded bg-slate-100 text-[10px] font-semibold">${escHtml(o.grade)}</span></div></div></div><div class="px-3.5 pb-3 grid grid-cols-1 gap-y-1 text-[11px]">${adminRow('ต้นทุนรวม', formatMoney(p.totalCost) + ' บาท')}${adminRow('ราคาขายวัสดุ', formatMoney(p.sellMat) + ' บาท')}${adminRow('ราคาขายแรง+ส่ง', formatMoney(p.sellLaborAndShip) + ' บาท')}${adminRow('กำไรรวม', '+' + formatMoney(p.totalProfit) + ' บาท', 'text-emerald-700')}${adminRow('ราคารีฟัน/คืน', formatMoney(o.refund || 0) + ' บาท')}${o.allowQty ? adminRow('เลือกจำนวนได้', 'ได้') : ''}</div><div class="mx-3.5 mb-3 flex justify-between items-center bg-amber-50 border border-amber-200 rounded-xl px-3 py-2"><span class="text-xs font-semibold text-amber-900">ราคาขายสุทธิ</span><strong class="text-amber-900 text-sm">${formatMoney(p.totalSell)} บาท</strong></div><div class="grid grid-cols-3 gap-2 p-3.5 pt-0 mt-auto"><button type="button" onclick="openAdminOptionModal('${o.id}')" class="py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">แก้ไข</button><button type="button" onclick="duplicateAdminOption('${o.id}')" class="py-2 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold">คัดลอก</button><button type="button" onclick="adminDelete('options','${o.id}')" class="py-2 rounded-xl bg-red-50 text-red-600 text-xs font-bold">ลบ</button></div></div>`;
+    return `<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col"><div class="flex gap-3 p-3.5"><img loading="lazy" decoding="async" src="${o.images?.[0] || IMGS.floor}" class="w-20 h-20 rounded-xl object-cover border border-slate-200 shrink-0"><div class="min-w-0 flex-1"><div class="flex items-center justify-between gap-2"><span class="font-mono text-[11px] font-bold text-slate-500">${escHtml(o.code)}</span>${adminBadge(o.active)}</div><h3 class="font-bold text-slate-900 text-sm leading-snug mt-0.5 break-words">${escHtml(o.name)}</h3><div class="text-[11px] text-slate-600">${o.kind === 'bundle' ? 'ชุด Option' : 'หน่วย: ' + escHtml(o.unit || 'รายการ')}</div>${o.kind === 'bundle' ? bundleLinesHtml(o, 1) : ''}<div class="flex items-center gap-1.5 mt-1 flex-wrap"><span class="text-[11px] text-slate-500">${escHtml(o.category)}</span><span class="px-2 py-0.5 rounded bg-slate-100 text-[10px] font-semibold">${escHtml(o.grade)}</span></div></div></div><div class="px-3.5 pb-3 grid grid-cols-1 gap-y-1 text-[11px]">${adminRow('ต้นทุนรวม', formatMoney(p.totalCost) + ' บาท')}${adminRow('ราคาขายวัสดุ', formatMoney(p.sellMat) + ' บาท')}${adminRow('ราคาขายแรง+ส่ง', formatMoney(p.sellLaborAndShip) + ' บาท')}${adminRow('กำไรรวม', '+' + formatMoney(p.totalProfit) + ' บาท', 'text-emerald-700')}${adminRow('ราคารีฟัน/คืน', formatMoney(o.refund || 0) + ' บาท')}${o.allowQty ? adminRow('เลือกจำนวนได้', 'ได้') : ''}</div><div class="mx-3.5 mb-3 flex justify-between items-center bg-amber-50 border border-amber-200 rounded-xl px-3 py-2"><span class="text-xs font-semibold text-amber-900">ราคาขายสุทธิ</span><strong class="text-amber-900 text-sm">${formatMoney(p.totalSell)} บาท</strong></div><div class="grid grid-cols-3 gap-2 p-3.5 pt-0 mt-auto"><button type="button" onclick="openAdminOptionModal('${o.id}')" class="py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">แก้ไข</button><button type="button" onclick="duplicateAdminOption('${o.id}')" class="py-2 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold">คัดลอก</button><button type="button" onclick="adminDelete('options','${o.id}')" class="py-2 rounded-xl bg-red-50 text-red-600 text-xs font-bold">ลบ</button></div></div>`;
   }).join('');
 }
 
@@ -3212,7 +3576,7 @@ function openAdminOptionModal(optId = null) {
   document.getElementById('f-opt-allowqty').value = o && o.allowQty ? 'true' : 'false';
   tempUploadBuckets.option = o ? [...(o.images || [])] : [];
   renderUploadPreviews('option', 'f-opt-imgs');
-  document.getElementById('f-opt-types').innerHTML = RM_TYPES.map(t =>
+  document.getElementById('f-opt-types').innerHTML = nbTypes().map(t =>
     `<label class="flex items-center gap-1.5"><input type="checkbox" class="opt-type-cb accent-sky-600" value="${t}" ${o && (o.types||[]).includes(t) ? 'checked' : ''}>${t}</label>`).join('');
   document.getElementById('f-opt-req').innerHTML = appState.options.filter(x => !o || x.id !== o.id).map(x =>
     `<label class="flex items-center gap-1.5"><input type="checkbox" class="opt-req-cb accent-violet-600" value="${x.id}" ${o && (o.requires||[]).includes(x.id) ? 'checked' : ''}>${escHtml(x.name)}</label>`).join('') || '<div class="text-slate-400">ยังไม่มี Option อื่น</div>';
@@ -3327,12 +3691,12 @@ function renderAdminShowcase() {
   renderAdminReadyMadeCards();
   const cb = document.getElementById('admin-show-designs');
   if (cb) cb.checked = appState.company.showDesigns !== false;
-  document.getElementById('admin-designs-grid').innerHTML = appState.designs.map(d => `<div class="border border-slate-200 rounded-xl overflow-hidden bg-slate-50 flex flex-col justify-between"><div><img src="${d.images?.[0] || IMGS.set1}" class="w-full h-36 object-cover"><div class="p-3"><div class="font-bold text-slate-900 text-sm">${d.title}</div><div class="text-xs text-slate-500 mt-0.5">${d.desc}</div>${d.price > 0 ? `<div class="font-bold text-amber-600 text-sm mt-1">ราคาขาย ${formatMoney(d.price)} บาท</div>` : ''}</div></div><div class="flex gap-1.5 px-3 pb-3"><button type="button" onclick="openAdminDesignModal('${d.id}')" class="flex-1 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">แก้ไข</button><button type="button" onclick="adminDelete('designs','${d.id}')" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs font-semibold">ลบ</button></div></div>`).join('');
+  document.getElementById('admin-designs-grid').innerHTML = appState.designs.map(d => `<div class="border border-slate-200 rounded-xl overflow-hidden bg-slate-50 flex flex-col justify-between"><div><img loading="lazy" decoding="async" src="${d.images?.[0] || IMGS.set1}" class="w-full h-36 object-cover"><div class="p-3"><div class="font-bold text-slate-900 text-sm">${d.title}</div><div class="text-xs text-slate-500 mt-0.5">${d.desc}</div>${d.price > 0 ? `<div class="font-bold text-amber-600 text-sm mt-1">ราคาขาย ${formatMoney(d.price)} บาท</div>` : ''}</div></div><div class="flex gap-1.5 px-3 pb-3"><button type="button" onclick="openAdminDesignModal('${d.id}')" class="flex-1 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">แก้ไข</button><button type="button" onclick="adminDelete('designs','${d.id}')" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs font-semibold">ลบ</button></div></div>`).join('');
 }
 
 function toggleShowDesigns(checked) {
   appState.company.showDesigns = checked;
-  persistItem('company', appState.company);
+  gsCall('saveCompany',[appState.company],()=>showToast('บันทึกข้อมูลบริษัทลงชีทแล้ว'));
   saveStateToStorage();
 }
 
@@ -3346,7 +3710,7 @@ function renderAdminReadyMadeCards() {
     const priceLine = calc.hasPromo
       ? `<div><s class="text-[11px] text-slate-400 font-normal">${formatMoney(calc.fullSell)} บาท</s> <strong class="text-red-600 text-sm">${formatMoney(calc.totalSell)} บาท</strong></div>`
       : `<div class="font-bold text-amber-700 text-sm">${formatMoney(calc.totalSell)} บาท</div>`;
-    return `<div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50 flex flex-col"><div class="flex gap-3 p-3.5"><img src="${thumb}" class="w-20 h-20 rounded-xl object-cover border border-slate-200 shrink-0"><div class="min-w-0 flex-1"><div class="flex items-center gap-1 flex-wrap">${rm.code ? `<span class="font-mono text-[10px] font-bold text-slate-500">${escHtml(rm.code)}</span>` : ''}<span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">ชุดสำเร็จรูป</span>${rm.type ? `<span class="text-[10px] bg-blue-100 text-blue-800 font-bold px-2 py-0.5 rounded-full">${escHtml(rm.type)}</span>` : ''}${calc.hasPromo ? '<span class="text-[10px] bg-red-100 text-red-700 font-bold px-2 py-0.5 rounded-full">โปรโมชั่น</span>' : ''}</div><h3 class="font-bold text-slate-900 text-sm leading-snug mt-0.5 break-words">${escHtml(rm.title)}</h3><p class="text-[11px] text-slate-500 break-words mt-0.5">${escHtml(rm.desc)}</p></div></div><div class="px-3.5 pb-3 space-y-1 text-xs border-t border-slate-200 pt-2.5">${adminRow('โครงสร้าง + ออปชั่น', `${escHtml(calc.base?.name || '-')} + ${rm.options.length} รายการ`)}${adminRow('ต้นทุนรวม / กำไร', `${formatMoney(calc.cost)} / <span class="text-emerald-700">+${formatMoney(calc.profit)} บาท</span>`)}${adminRow('ราคาขายสุทธิ', priceLine)}</div><div class="grid grid-cols-3 gap-2 p-3.5 pt-0 mt-auto"><button type="button" onclick="openAdminReadyMadeModal('${rm.id}')" class="py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">แก้ไข</button><button type="button" onclick="duplicateReadyMade('${rm.id}')" class="py-2 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold">คัดลอก</button><button type="button" onclick="adminDelete('readyMadeSets','${rm.id}')" class="py-2 rounded-xl bg-red-50 text-red-600 text-xs font-bold">ลบ</button></div></div>`;
+    return `<div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50 flex flex-col"><div class="flex gap-3 p-3.5"><img loading="lazy" decoding="async" src="${thumb}" class="w-20 h-20 rounded-xl object-cover border border-slate-200 shrink-0"><div class="min-w-0 flex-1"><div class="flex items-center gap-1 flex-wrap">${rm.code ? `<span class="font-mono text-[10px] font-bold text-slate-500">${escHtml(rm.code)}</span>` : ''}<span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">ชุดสำเร็จรูป</span>${rm.type ? `<span class="text-[10px] bg-blue-100 text-blue-800 font-bold px-2 py-0.5 rounded-full">${escHtml(rm.type)}</span>` : ''}${calc.hasPromo ? '<span class="text-[10px] bg-red-100 text-red-700 font-bold px-2 py-0.5 rounded-full">โปรโมชั่น</span>' : ''}</div><h3 class="font-bold text-slate-900 text-sm leading-snug mt-0.5 break-words">${escHtml(rm.title)}</h3><p class="text-[11px] text-slate-500 break-words mt-0.5">${escHtml(rm.desc)}</p></div></div><div class="px-3.5 pb-3 space-y-1 text-xs border-t border-slate-200 pt-2.5">${adminRow('โครงสร้าง + ออปชั่น', `${escHtml(calc.base?.name || '-')} + ${rm.options.length} รายการ`)}${adminRow('ต้นทุนรวม / กำไร', `${formatMoney(calc.cost)} / <span class="text-emerald-700">+${formatMoney(calc.profit)} บาท</span>`)}${adminRow('ราคาขายสุทธิ', priceLine)}</div><div class="grid grid-cols-3 gap-2 p-3.5 pt-0 mt-auto"><button type="button" onclick="openAdminReadyMadeModal('${rm.id}')" class="py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">แก้ไข</button><button type="button" onclick="duplicateReadyMade('${rm.id}')" class="py-2 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold">คัดลอก</button><button type="button" onclick="adminDelete('readyMadeSets','${rm.id}')" class="py-2 rounded-xl bg-red-50 text-red-600 text-xs font-bold">ลบ</button></div></div>`;
   }).join('') || adminEmpty('ยังไม่มีชุด Set สำเร็จรูปในประเภทนี้');
 }
 
@@ -3485,14 +3849,14 @@ function getReadyMadeOptionGroups(rm) {
 
 function renderReadyMadeOptionGroups(rm, mode = 'compact') {
   const groups = getReadyMadeOptionGroups(rm);
-  return groups.map(g => `<section class="${mode === 'detail' ? 'space-y-2' : 'mb-2 last:mb-0'}"><div class="font-bold text-slate-700 ${mode === 'detail' ? 'text-xs border-b border-slate-200 pb-1' : 'text-[11px] mb-1'}">${escHtml(g.name)}</div><div class="${mode === 'detail' ? 'space-y-2' : 'space-y-1'}">${g.items.map(item => {
+  return groups.map(g => `<section class="${mode === 'detail' ? 'space-y-1' : 'mb-2 last:mb-0'}"><div class="font-bold text-slate-700 ${mode === 'detail' ? 'text-xs border-b border-slate-200 pb-1' : 'text-[11px] mb-1'}">${escHtml(g.name)}</div><div class="${mode === 'detail' ? 'bg-white rounded-lg border border-slate-200 divide-y divide-slate-100' : 'space-y-1'}">${g.items.map(item => {
     const o = appState.options.find(x => x.id === item.optId);
     if (!o) return '';
     const qty = Number(item.qty || 1);
     if (mode === 'detail') {
       const p = calcOptionPricing(o);
-      const priceHtml = SHOW_READYMADE_ITEM_PRICES ? `<div class="font-bold text-slate-900 text-xs shrink-0">${formatMoney(p.totalSell * qty)} บาท</div>` : '';
-      return `<div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-start gap-3"><img src="${o.images?.[0] || IMGS.floor}" class="w-12 h-12 rounded-xl object-cover border border-slate-200 shrink-0"><div class="flex-1 min-w-0"><div class="flex items-start justify-between gap-2"><div class="font-semibold text-slate-800 text-xs min-w-0">${escHtml(o.name)}</div><span class="text-[11px] text-slate-700 font-semibold whitespace-nowrap shrink-0">${qty} ${escHtml(o.unit || 'รายการ')}</span></div><div class="text-[10px] text-slate-500 mt-0.5">${escHtml(o.grade || '')}</div>${o.kind === 'bundle' ? bundleLinesHtml(o, qty) : ''}</div>${priceHtml}</div>`;
+      const priceHtml = SHOW_READYMADE_ITEM_PRICES ? `<div class="font-normal text-slate-900 text-xs shrink-0">${formatMoney(p.totalSell * qty)} บาท</div>` : '';
+      return `<div class="px-2.5 py-1.5 flex items-start gap-2 leading-snug"><i class="fa-solid fa-circle-check text-emerald-500 text-xs shrink-0 mt-0.5" aria-hidden="true"></i><div class="flex-1 min-w-0"><div class="flex items-start justify-between gap-2"><div class="font-normal text-slate-800 text-xs min-w-0">${escHtml(o.name)}</div><span class="text-[11px] text-slate-700 font-normal whitespace-nowrap shrink-0">${qty} ${escHtml(o.unit || 'รายการ')}</span></div>${o.kind === 'bundle' ? bundleLinesHtml(o, qty) : ''}</div>${priceHtml}</div>`;
     }
     return `<div class="flex items-start gap-2 text-[11px] text-slate-600"><i class="fa-solid fa-circle-check text-emerald-500 text-[10px] shrink-0 mt-0.5"></i><div class="min-w-0 flex-1"><div class="flex items-start justify-between gap-2"><span class="min-w-0">${escHtml(o.name)}</span><span class="text-slate-700 font-semibold whitespace-nowrap shrink-0">${qty} ${escHtml(o.unit || 'รายการ')}</span></div>${o.kind === 'bundle' ? bundleLinesHtml(o, qty) : ''}</div></div>`;
   }).join('')}</div></section>`).join('');
@@ -3534,6 +3898,7 @@ function openAdminReadyMadeModal(rmId = null) {
   document.getElementById('f-rm-id').value = rm ? rm.id : '';
   document.getElementById('f-rm-code').value = rm ? (rm.code || '') : `RM-${String(appState.readyMadeSets.length + 1).padStart(3, '0')}`;
   document.getElementById('f-rm-title').value = rm ? rm.title : '';
+  document.getElementById('f-rm-type').innerHTML=nbTypes().map(t=>`<option value="${escHtml(t)}">${escHtml(t)}</option>`).join('');
   document.getElementById('f-rm-type').value = rm && rm.type ? rm.type : RM_TYPES[0];
   document.getElementById('f-rm-desc').value = rm ? rm.desc : '';
   const sel = document.getElementById('f-rm-baseset');
@@ -3654,12 +4019,15 @@ function updateAdminLogoPreview(logoVal) {
 function handleCompanyLogoUpload(event) {
   const file = event.target.files?.[0];
   if (!file) return;
+  if (nbLogoUploading || nbCompanySaving) return;
+  nbLogoUploading = true;
   uploadFileToDrive(file, 320, 'image/png', function (url) {
+    nbLogoUploading = false;
     tempCompanyLogo = url;
     document.getElementById('set-comp-logo-url').value = url;
     updateAdminLogoPreview(tempCompanyLogo);
     showToast('อัปโหลดโลโก้ขึ้น Drive เรียบร้อย กดบันทึกเพื่อใช้งาน');
-  });
+  }, function () { nbLogoUploading = false; });
 }
 
 function previewCompanyLogoFromUrl(url) {
@@ -3674,8 +4042,19 @@ function resetCompanyLogoToDefault() {
   showToast('เปลี่ยนกลับเป็นไอคอนเริ่มต้น');
 }
 
+function nbCompareSets(type){return appState.readyMadeSets.filter(r=>r.type===type).slice().sort((a,b)=>calcReadyMadePrice(a).totalSell-calcReadyMadePrice(b).totalSell);}
+function nbCompareOptions(sets){const ids=new Set(sets.flatMap(r=>(r.options||[]).filter(x=>Number(x.qty??1)>0).map(x=>x.optId)));return appState.options.filter(o=>ids.has(o.id));}
+function nbOpenCompare(){if(!dataReady){showToast('กำลังโหลดข้อมูล');return;}const types=[...new Set(appState.readyMadeSets.map(r=>r.type))];if(!types.length){showToast('ยังไม่มี SET');return;}const sel=document.getElementById('nb-compare-type');sel.replaceChildren(...types.map(t=>new Option(t,t)));sel.value=types.includes(homeTypeFilter)?homeTypeFilter:types[0];document.getElementById('nb-compare-popup').classList.remove('hidden');nbRenderCompare(sel.value);}
+function nbRenderCompare(type){const sets=nbCompareSets(type),cfg=(appState.company.comparisons||[]).find(c=>c.type===type);const opts=nbCompareOptions(sets).filter(o=>!cfg||!Array.isArray(cfg.ids)||cfg.ids.includes(o.id));const rows=opts.map(o=>({label:o.name,has:r=>(r.options||[]).some(x=>x.optId===o.id&&Number(x.qty??1)>0)}));for(const row of cfg?.extra||[])rows.push({label:row.label,has:r=>(row.setIds||[]).includes(r.id)});const cell='border border-slate-200 p-2';document.getElementById('nb-compare-body').innerHTML=`<table class="w-full text-xs border-collapse"><thead><tr><th class="${cell} text-left">รายการ</th>${sets.map(r=>`<th class="${cell} bg-slate-900 text-white whitespace-nowrap">${escHtml(r.code||r.title)}</th>`).join('')}</tr></thead><tbody><tr><th class="${cell} text-left">ราคา</th>${sets.map(r=>`<td class="${cell} text-red-600 font-bold text-center whitespace-nowrap">${formatMoney(calcReadyMadePrice(r).totalSell)}.-</td>`).join('')}</tr>${rows.map(row=>`<tr><td class="${cell}">${escHtml(row.label)}</td>${sets.map(r=>`<td class="${cell} text-center">${row.has(r)?'<span style="color:#16a34a;font-weight:bold" aria-label="ได้รับ">✓</span>':'—'}</td>`).join('')}</tr>`).join('')}</tbody></table>`;}
+let nbCompareDraft=[];
+function nbCompareAdminInit(){nbCompareDraft=JSON.parse(JSON.stringify(appState.company.comparisons||[]));const sel=document.getElementById('nb-compare-admin-type');sel.replaceChildren(...nbTypes().map(t=>new Option(t,t)));nbCompareAdminRender();}
+function nbCompareAdminRender(){const type=document.getElementById('nb-compare-admin-type').value,sets=nbCompareSets(type),opts=nbCompareOptions(sets);let cfg=nbCompareDraft.find(c=>c.type===type);if(!cfg){cfg={type,ids:opts.map(o=>o.id),extra:[]};nbCompareDraft.push(cfg);}const root=document.getElementById('nb-compare-admin-rows');root.replaceChildren();for(const o of opts){const l=document.createElement('label'),b=document.createElement('input');b.type='checkbox';b.checked=cfg.ids.includes(o.id);b.onchange=()=>{cfg.ids=b.checked?[...new Set([...cfg.ids,o.id])]:cfg.ids.filter(x=>x!==o.id);};l.className='flex gap-2 items-center';l.append(b,document.createTextNode(o.name));root.append(l);}for(const row of cfg.extra){const div=document.createElement('div');div.className='border rounded-lg p-2';const input=document.createElement('input');input.className='border rounded p-1 w-full';input.placeholder='ชื่อรายการเพิ่มเติม';input.value=row.label;input.oninput=()=>row.label=input.value;div.append(input);for(const rm of sets){const l=document.createElement('label'),b=document.createElement('input');b.type='checkbox';b.checked=row.setIds.includes(rm.id);b.onchange=()=>{row.setIds=b.checked?[...new Set([...row.setIds,rm.id])]:row.setIds.filter(x=>x!==rm.id);};l.className='inline-flex gap-1 mr-3';l.append(b,document.createTextNode(rm.code||rm.title));div.append(l);}const del=document.createElement('button');del.type='button';del.textContent='ลบรายการ';del.className='text-red-600';del.onclick=()=>{cfg.extra=cfg.extra.filter(x=>x!==row);nbCompareAdminRender();};div.append(del);root.append(div);}}
+function nbCompareAdd(){const type=document.getElementById('nb-compare-admin-type').value;const cfg=nbCompareDraft.find(c=>c.type===type);if(cfg){cfg.extra.push({label:'',setIds:[]});nbCompareAdminRender();}}
 function renderAdminSettings() {
   const c = appState.company;
+  nbCompareAdminInit();
+  document.getElementById('nb-admin-types').replaceChildren();
+  (c.houseTypes||[]).forEach(nbAddTypeRow);
   tempCompanyLogo = c.logo || '';
   updateAdminLogoPreview(tempCompanyLogo);
   document.getElementById('set-comp-logo-url').value = c.logo && !c.logo.startsWith('data:') ? c.logo : '';
@@ -3691,13 +4070,14 @@ function renderAdminSettings() {
   tempUploadBuckets.promo = [...(pr.images || [])];
   renderUploadPreviews('promo', 'set-promo-imgs');
   document.getElementById('set-watermark-enabled').checked = c.watermarkEnabled;
+  document.getElementById('set-contact-card-enabled').checked = c.showContactCard !== false;
   const pBox = document.getElementById('set-phones-container');
   pBox.innerHTML = '';
   c.phones.forEach(p => addSettingsPhoneRow(p.label, p.number));
   const lBox = document.getElementById('set-lines-container');
   lBox.innerHTML = '';
   c.lineIds.forEach(l => addSettingsLineRow(l));
-  document.getElementById('admin-portfolio-cards').innerHTML = appState.portfolios.map(p => `<div class="border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-3 bg-slate-50"><div class="flex items-center gap-3"><img src="${p.images?.[0] || IMGS.set2}" class="w-14 h-14 rounded-lg object-cover"><div><div class="font-bold text-slate-900 text-xs sm:text-sm">${p.title}</div><div class="text-[11px] text-slate-500">จังหวัด${p.province} • ${p.visible ? '<span class="text-emerald-600 font-bold">แสดง</span>' : 'ซ่อน'}</div></div></div><div class="flex gap-1.5"><button onclick="openAdminPortfolioModal('${p.id}')" class="px-2.5 py-1 rounded bg-white border border-slate-200 text-xs font-medium">แก้ไข</button><button onclick="adminDelete('portfolios','${p.id}')" class="px-2 py-1 rounded text-red-500 text-xs"><i class="fa-solid fa-trash"></i></button></div></div>`).join('');
+  document.getElementById('admin-portfolio-cards').innerHTML = appState.portfolios.map(p => `<div class="border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-3 bg-slate-50"><div class="flex items-center gap-3"><img loading="lazy" decoding="async" src="${p.images?.[0] || IMGS.set2}" class="w-14 h-14 rounded-lg object-cover"><div><div class="font-bold text-slate-900 text-xs sm:text-sm">${p.title}</div><div class="text-[11px] text-slate-500">จังหวัด${p.province} • ${p.visible ? '<span class="text-emerald-600 font-bold">แสดง</span>' : 'ซ่อน'}</div></div></div><div class="flex gap-1.5"><button onclick="openAdminPortfolioModal('${p.id}')" class="px-2.5 py-1 rounded bg-white border border-slate-200 text-xs font-medium">แก้ไข</button><button onclick="adminDelete('portfolios','${p.id}')" class="px-2 py-1 rounded text-red-500 text-xs"><i class="fa-solid fa-trash"></i></button></div></div>`).join('');
 }
 
 function addSettingsPhoneRow(label = '', num = '') {
@@ -3716,6 +4096,7 @@ function addSettingsLineRow(val = '') {
 
 function saveAdminSettings(e) {
   e.preventDefault();
+  if (nbLogoUploading || nbCompanySaving) { showToast('กรุณารอการอัปโหลดหรือบันทึกให้เสร็จ'); return; }
   const phones = [];
   document.querySelectorAll('#set-phones-container > div').forEach(r => {
     const lbl = r.querySelector('.s-phone-lbl').value.trim();
@@ -3726,13 +4107,14 @@ function saveAdminSettings(e) {
   document.querySelectorAll('.s-line-val').forEach(inp => {
     if (inp.value.trim()) lineIds.push(inp.value.trim());
   });
-  appState.company = {
+  const companyDraft = {
     name: document.getElementById('set-comp-name').value.trim(),
     logo: tempCompanyLogo,
     taxId: document.getElementById('set-comp-tax').value.trim(),
     address: document.getElementById('set-comp-addr').value.trim(),
     mapUrl: document.getElementById('set-comp-map').value.trim(),
-    phones, lineIds,
+    phones, lineIds, houseTypes: appState.company.houseTypes || [],
+    comparisons: nbCompareDraft.map(c=>({...c,extra:c.extra.filter(r=>r.label.trim())})),
     showDesigns: appState.company.showDesigns !== false,
     promo: {
       enabled: document.getElementById('set-promo-enabled').checked,
@@ -3741,12 +4123,18 @@ function saveAdminSettings(e) {
       end: document.getElementById('set-promo-end').value,
       images: [...tempUploadBuckets.promo]
     },
+    showContactCard: document.getElementById('set-contact-card-enabled').checked,
     watermarkEnabled: document.getElementById('set-watermark-enabled').checked
   };
-  persistItem('company', appState.company);
-  saveStateToStorage();
-  applyCompanyBranding();
-  showToast('บันทึกข้อมูลบริษัทและโลโก้เรียบร้อยแล้ว');
+  nbCompanySaving = true;
+  gsCall('saveCompany', [companyDraft], function () {
+    nbCompanySaving = false;
+    appState.company = companyDraft;
+    saveStateToStorage();
+    applyCompanyBranding();
+    renderHomeCompanyCard();
+    showToast('บันทึกข้อมูลบริษัทและโลโก้เรียบร้อยแล้ว');
+  }, function () { nbCompanySaving = false; });
 }
 
 function openAdminPortfolioModal(id = null) {
@@ -3784,23 +4172,33 @@ function saveAdminPortfolioForm(e) {
   showToast('บันทึกข้อมูลประวัติผลงานเรียบร้อย');
 }
 
-function handleUploadFiles(event, bucketKey, containerId) {
-  const files = Array.from(event.target.files || []);
+async function handleUploadFiles(event, bucketKey, containerId) {
+  const input = event.target;
+  const files = Array.from(input.files || []);
   if (!files.length) return;
-  showToast('กำลังอัปโหลดรูปภาพ ' + files.length + ' รูป...');
-  files.forEach(file => {
-    uploadFileToDrive(file, 960, 'image/jpeg', function (url) {
-      tempUploadBuckets[bucketKey].push(url);
-      renderUploadPreviews(bucketKey, containerId);
-    });
-  });
+  const bucket = tempUploadBuckets[bucketKey];
+  const form = input.closest('form');
+  const buttons = form ? Array.from(form.querySelectorAll('button[type="submit"], button:not([type])')).filter(b => !b.disabled) : [];
+  const limits = {set:1600, option:800, portfolio:1600, design:1600, readymade:1600, promo:1600};
+  input.disabled = true; buttons.forEach(b => b.disabled = true);
+  let done = 0;
+  try {
+    for (const file of files) {
+      showToast('กำลังอัปโหลด ' + (done+1) + '/' + files.length);
+      await new Promise(resolve => uploadFileToDrive(file, limits[bucketKey] || 1200, 'image/webp', url => {
+        if (tempUploadBuckets[bucketKey] === bucket) { bucket.push(url); renderUploadPreviews(bucketKey, containerId); }
+        resolve();
+      }, resolve));
+      done++;
+    }
+  } finally { input.value = ''; input.disabled = false; buttons.forEach(b => b.disabled = false); }
 }
 
 function renderUploadPreviews(bucketKey, containerId) {
   const box = document.getElementById(containerId);
   if (!box) return;
   const n = tempUploadBuckets[bucketKey].length;
-  box.innerHTML = tempUploadBuckets[bucketKey].map((src, idx) => `<div draggable="true" ondragstart="uploadImageDragStart(event,'${bucketKey}',${idx})" ondragover="event.preventDefault();this.classList.add('ring-2','ring-violet-500')" ondragleave="this.classList.remove('ring-2','ring-violet-500')" ondrop="uploadImageDrop(event,'${bucketKey}','${containerId}',${idx})" ondragend="uploadImageDragEnd(event)" class="w-16 cursor-grab"><div class="relative w-16 h-16 rounded-lg overflow-hidden border ${idx === 0 ? 'border-amber-500 border-2' : 'border-slate-300'}"><img src="${src}" class="w-full h-full object-cover pointer-events-none">${idx === 0 ? '<span class="absolute bottom-0 left-0 right-0 bg-amber-500 text-slate-950 text-[9px] font-bold text-center">ปก</span>' : ''}<button type="button" onclick="removeUploadImg('${bucketKey}', '${containerId}', ${idx})" class="absolute top-0 right-0 bg-red-600 text-white w-4 h-4 text-[10px] flex items-center justify-center">&times;</button></div><div class="flex gap-1 mt-1"><button type="button" ${idx === 0 ? 'disabled' : ''} onclick="moveUploadImg('${bucketKey}', '${containerId}', ${idx}, -1)" class="flex-1 py-0.5 rounded bg-slate-200 text-[11px] font-bold disabled:opacity-30">◀</button><button type="button" ${idx === n - 1 ? 'disabled' : ''} onclick="moveUploadImg('${bucketKey}', '${containerId}', ${idx}, 1)" class="flex-1 py-0.5 rounded bg-slate-200 text-[11px] font-bold disabled:opacity-30">▶</button></div></div>`).join('');
+  box.innerHTML = tempUploadBuckets[bucketKey].map((src, idx) => `<div draggable="true" ondragstart="uploadImageDragStart(event,'${bucketKey}',${idx})" ondragover="event.preventDefault();this.classList.add('ring-2','ring-violet-500')" ondragleave="this.classList.remove('ring-2','ring-violet-500')" ondrop="uploadImageDrop(event,'${bucketKey}','${containerId}',${idx})" ondragend="uploadImageDragEnd(event)" class="w-16 cursor-grab"><div class="relative w-16 h-16 rounded-lg overflow-hidden border ${idx === 0 ? 'border-amber-500 border-2' : 'border-slate-300'}"><img loading="lazy" decoding="async" src="${src}" class="w-full h-full object-cover pointer-events-none">${idx === 0 ? '<span class="absolute bottom-0 left-0 right-0 bg-amber-500 text-slate-950 text-[9px] font-bold text-center">ปก</span>' : ''}<button type="button" onclick="removeUploadImg('${bucketKey}', '${containerId}', ${idx})" class="absolute top-0 right-0 bg-red-600 text-white w-4 h-4 text-[10px] flex items-center justify-center">&times;</button></div><div class="flex gap-1 mt-1"><button type="button" ${idx === 0 ? 'disabled' : ''} onclick="moveUploadImg('${bucketKey}', '${containerId}', ${idx}, -1)" class="flex-1 py-0.5 rounded bg-slate-200 text-[11px] font-bold disabled:opacity-30">◀</button><button type="button" ${idx === n - 1 ? 'disabled' : ''} onclick="moveUploadImg('${bucketKey}', '${containerId}', ${idx}, 1)" class="flex-1 py-0.5 rounded bg-slate-200 text-[11px] font-bold disabled:opacity-30">▶</button></div></div>`).join('');
 }
 let uploadDragState = null;
 function uploadImageDragStart(e, bucketKey, idx) {
@@ -3846,9 +4244,43 @@ document.addEventListener('keydown', function(e) {
 
 window.addEventListener('pagehide', () => { if (APP_ROLE === 'customer' && appState.currentCustomer) syncCartToAdminRecords(true); });
 document.addEventListener('DOMContentLoaded', () => {
+  if(APP_ROLE==='customer')nbRestoreHome();
   switchAppMode(APP_ROLE);
+  nbHistInit();
   loadDataFromServer(false);
 });
+
+let legacyItems=[], legacyBusy=false, legacyStop=false;
+function legacyRPC(name,args=[]){return new Promise((resolve,reject)=>gsCall(name,args,resolve,e=>reject(new Error(e?.error||e?.message||'เชื่อมต่อไม่สำเร็จ')),true));}
+function legacyStatus(s){document.getElementById('legacy-status').textContent=s;}
+async function legacyScan(){if(legacyBusy)return;legacyBusy=true;legacyItems=[];try{legacyStatus('กำลังสแกน...');const r=await legacyRPC('scanLegacyImages');legacyItems=r.items;legacyStatus(`ทั้งหมด ${r.total} ไฟล์ | WebP ${r.webp} | รอแปลง ${r.items.length} | ข้าม ${r.skipped} | อ่านไม่ได้ ${r.errors} | อ้างอิงภายนอก/รูปแบบอื่น ${r.external} | ข้ามแถวที่ไม่ใช่ JSON ${(r.invalidRows||[]).length}${(r.invalidRows||[]).length ? ' ('+r.invalidRows.slice(0,10).join(', ')+')' : ''}`);}catch(e){legacyStatus(e.message);}finally{legacyBusy=false;}}
+async function legacyStart(){if(legacyBusy||!legacyItems.length)return;if(!confirm('แปลงรูปและอัปเดตลิงก์ในชีทจริง? กรุณาสำรองชีทก่อน'))return;legacyBusy=true;legacyStop=false;let done=0,fail=0,skip=0,saved=0;const progress=document.getElementById('legacy-progress');progress.max=legacyItems.length;progress.value=0;try{for(const item of legacyItems){if(legacyStop)break;try{const r=await legacyRPC('readLegacyImage',[item.id]);const blob=await (await fetch(r.data)).blob();const data=await fileToResizedDataUrl(blob,1600,'image/webp');const result=await legacyRPC('commitLegacyImage',[item.id,data]);if(result.skipped)skip++;else saved+=result.saved||0;}catch(e){fail++;console.warn('Image migration',item.id,e.message);}done++;progress.value=done;legacyStatus(`ดำเนินการ ${done}/${legacyItems.length} | ข้าม ${skip} | ผิดพลาด ${fail} | ลดขนาด ${(saved/1048576).toFixed(2)} MB`);}}finally{legacyBusy=false;legacyItems=[];loadDataFromServer(false);}}
+async function legacyRollback(){if(legacyBusy||!confirm('ย้อนกลับลิงก์ที่ระบบแปลงไว้ทั้งหมด?'))return;legacyBusy=true;legacyStop=false;try{let n=0;while(!legacyStop){const r=await legacyRPC('rollbackLegacyImage');if(r.done)break;legacyStatus('ย้อนกลับ '+(++n)+' ไฟล์');}legacyStatus('ย้อนกลับ '+n+' ไฟล์'+(legacyStop?' (หยุด)':' เรียบร้อย'));loadDataFromServer(false);}catch(e){legacyStatus(e.message);}finally{legacyBusy=false;legacyItems=[];}}
+</script>
+
+<script>
+(function(){
+ let frame=0;
+ function fit(){
+  frame=0;
+  const grid=document.getElementById('mobile-readymade-sets-grid'), filters=document.getElementById('nb-home-filters'), bar=document.getElementById('nb-contact-bar'), app=document.getElementById('app-customer');
+  if(!grid||!filters||!app||!app.classList.contains('nb-catalog-open')||!grid.getClientRects().length)return;
+  const vv=window.visualViewport;
+  const bottom=vv?vv.offsetTop+vv.height:window.innerHeight;
+  const end=bar&&!bar.hidden?Math.min(bottom,bar.getBoundingClientRect().top):bottom;
+  const header=app.querySelector('header');
+  const start=(header?header.getBoundingClientRect().bottom:0)+filters.offsetHeight+12;
+  const h=Math.max(220,Math.floor(end-start-8));
+  if(grid.style.getPropertyValue('--nb-card-fit')!==h+'px')grid.style.setProperty('--nb-card-fit',h+'px');
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(fit);}
+ document.addEventListener('DOMContentLoaded',()=>{
+  const app=document.getElementById('app-customer');
+  if(window.ResizeObserver){const ro=new ResizeObserver(schedule);['#nb-home-filters','#nb-contact-bar','#app-customer > header'].forEach(q=>{const e=document.querySelector(q);if(e)ro.observe(e);});}
+  if(app)new MutationObserver(schedule).observe(app,{attributes:true,attributeFilter:['class']});
+  window.addEventListener('resize',schedule);window.visualViewport?.addEventListener('resize',schedule);schedule();
+ });
+})();
 </script>
 </body>
 </html>
